@@ -1,7 +1,7 @@
 Welcome to the Attract-Mode wiki!  
 
 ### Wiki Pages:
-* [[Layouts]]
+* [[Additional Layouts]]
 
 ### Docs/HOWTOs:
 * [General - Readme](https://github.com/mickelson/attract/blob/master/Readme.md)
