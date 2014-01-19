@@ -3,9 +3,8 @@ Welcome to the Attract-Mode wiki!  This wiki is intended to be by users, for use
 ### Wiki Pages:
 * [[Additional Layouts]]
 
-### Docs/HOWTOs:
-* [General - Readme](https://github.com/mickelson/attract/blob/master/Readme.md)
-* [Layouts Scripting Reference](https://github.com/mickelson/attract/blob/master/Layouts.md)
+### HOWTOs:
+* [[Layouts - Advanced Lists]]
 
 ### Links:
 * Attract-Mode Website: [http://attractmode.org](http://attractmode.org), Ohloh entry: [https://www.ohloh.net/p/attract](https://www.ohloh.net/p/attract)
