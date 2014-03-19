@@ -1,0 +1,36 @@
+===Horizontal Games===
+Requires CATVER.INI. Filters out bootleg/prototype/terrible/unplayable games for use in a standard joystick arcade cabinet. Note we exclude favourites - they are found in a second filter.
+<pre>
+   filter               "Horizontal Games"
+      rule                 Title not_contains bootleg|prototype|Sports|Trivia|Quiz|Mahjong
+      rule                 Year not_contains ?
+      rule                 Manufacturer not_contains bootleg
+      rule                 Category not_contains Mature|Quiz|Sports|Mahjong|Casino
+      rule                 Players equals 1|2
+      rule                 Rotation equals 0|180
+      rule                 Control contains joystick
+      rule                 Control contains 2-way|4-way|8-way
+      rule                 Status equals good|imperfect
+      rule                 DisplayCount equals 1
+      rule                 DisplayType equals raster
+      rule                 Favourite not_equals 1
+   filter               "Favourite Games" 
+      rule                 Favourite equals 1
+</pre>
+
+===Vertical SHMUPs===
+Requires CATVER.INI. 
+<pre>
+   filter               "SHMUPs"
+      rule                 Title not_contains bootleg|prototype|Sports|Trivia|Quiz|Mahjong
+      rule                 Year not_contains ?
+      rule                 Manufacturer not_contains bootleg
+      rule                 Category contains "Shooter / Flying"
+      rule                 Players equals 1|2
+      rule                 Rotation equals 90|270
+      rule                 Control contains joystick
+      rule                 Control contains 2-way|4-way|8-way
+      rule                 Status equals good|imperfect
+      rule                 DisplayCount equals 1
+      rule                 DisplayType equals raster
+</pre>
