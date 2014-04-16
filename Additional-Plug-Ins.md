@@ -1,0 +1,1 @@
+* [Windows Shutdown](https://raw.githubusercontent.com/mickelson/attract-extra/master/plugins/Shutdown.nut) - Windows Shutdown plugin from cools
