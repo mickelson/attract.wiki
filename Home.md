@@ -8,6 +8,7 @@ Welcome to the Attract-Mode wiki!  This wiki is intended to be by users, for use
 * [[Example filters]]
 * [[Layouts - Advanced Lists]]
 * [[Compiling on Debian Wheezy (stable)]]
+* [[Compiling on Arch Linux]]
 
 ### Links:
 * Attract-Mode Website: [http://attractmode.org](http://attractmode.org), Ohloh entry: [https://www.ohloh.net/p/attract](https://www.ohloh.net/p/attract)
