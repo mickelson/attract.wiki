@@ -7,7 +7,21 @@
 
 ***
 ![Warp](https://github.com/mickelson/attract-extra/blob/master/layouts/warp/thumb.png?raw=true)
-* [Warp](https://github.com/mickelson/attract-extra/tree/master/layouts/warp) - Starfield simulation.  Hook up an   analog joystick to steer!
+* [Warp](https://github.com/mickelson/attract-extra/tree/master/layouts/warp) - Starfield simulation.  Hook up an   analog joystick to steer!  For best results use this with the wireframe artworks posted by Le Chuck at the [BYOAC forum](http://forum.arcadecontrols.com/index.php/topic,137291.msg1420703.html#msg1420703)
+
+***
+![Cools](https://github.com/mickelson/attract-extra/blob/master/layouts/cools/demo1.png?raw=true)
+* [Cools](https://github.com/mickelson/attract-extra/tree/master/layouts/cools) - cools' layout: "the joe blade edition"
+
+***
+![Reflect](https://github.com/mickelson/attract-extra/blob/master/layouts/reflect/thumb.png?raw=true)
+* [Reflect](https://github.com/mickelson/attract-extra/tree/master/layouts/reflect) - layout with snap/video reflection
+
+***
+[Swapper](https://github.com/mickelson/attract-extra/tree/master/layouts/swapper) - Luke's swapper layout
+
+***
+[Extended](https://github.com/liquid8d/attract-extra/tree/master/layouts/extended) - Sample layout for Liquid8d's ExtendedObject and Animation library  
 
 ***
 ### Contributions welcome...
