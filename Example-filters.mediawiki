@@ -40,7 +40,7 @@ Filters are based on the most successful English language market for the system 
 <pre>
 list	Sega Master System
 	filter               All
-		rule                 Title contains (\(Euro)
+		rule                 Title contains (\(World\))|(\(Euro)
 		rule                 Title not_contains (Prototype\))|(, Sega Card)
 		rule                 Year not_contains ?
 
