@@ -34,3 +34,28 @@ Requires CATVER.INI.
       rule                 DisplayCount equals 1
       rule                 DisplayType equals raster
 </pre>
+
+===MESS/UME===
+Filters are based on the most successful English language market for the system and the MESS tags.
+<pre>
+list	Sega Master System
+	filter               All
+		rule                 Title contains (\(Euro)
+		rule                 Title not_contains (Prototype\))|(, Sega Card)
+		rule                 Year not_contains ?
+
+list	Sega Mega Drive
+	filter               All
+		rule                 Title contains (\(USA\))|(\(Euro, USA\))|(\(World\))
+		rule                 Year not_contains ?
+
+list	Nintendo Entertainment System
+	filter               All
+		rule                 Title contains (\(USA\))
+		rule                 Year not_contains ?
+
+list	Super Nintendo Entertainment System
+	filter               All
+		rule                 Title contains (\(USA\))
+		rule                 Year not_contains ?
+</pre>
