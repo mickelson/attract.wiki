@@ -59,3 +59,10 @@ list	Super Nintendo Entertainment System
 		rule                 Title contains (\(USA\))
 		rule                 Year not_contains ?
 </pre>
+
+===No Clones===
+Filter out anything marked as a clone in MAME/MESS lists.
+<pre>
+	filter               "No Clones"
+		rule                 CloneOf not_equals .*
+</pre>
