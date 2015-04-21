@@ -36,4 +36,4 @@ framebuffer_depth=32
 ```````
 to the config file in the /boot folder.
 
-[http://forum.attractmode.org/index.php?topic=107.0](Forum Thread)
+[Forum Thread](http://forum.attractmode.org/index.php?topic=107.0)
