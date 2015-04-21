@@ -1,35 +1,32 @@
 Steps to install Attract-Mode on Raspbian Wheezy:
 
 1.  Create a build environment
-```````
+    ```````
 cd ~
 mkdir develop
-```````
-
+    ```````
 2.  Install SFML and Attract-Mode dependencies
-```````
+    ```````
 sudo make install cmake libxcb-randr0-dev libflac-dev libogg-dev libvorbis-dev libopenal-dev libjpeg8-dev libfreetype6-dev libxcb-randr0-dev libxcb-image0-dev libxcb-util0-dev libxcb-ewmh-dev libxcb-keysyms1-dev libxcb-icccm4-dev libudev-dev libavutil-dev libavcodec-dev libavformat-dev libavfilter-dev libswscale-dev libavresample-dev libfontconfig1-dev
-```````
-
+    ```````
 3.  Download and build SFML
-```````
+    ```````
 cd ~/develop
 git clone --depth 1 https://github.com/mickelson/SFML sfml-pi
 mkdir sfml-pi/build;cd sfml-pi/build
 cmake -DEGL_INCLUDE_DIR=/opt/vc/include -DEGL_LIBRARY=/opt/vc/lib/libEGL.so -DFREETYPE_INCLUDE_DIR_freetype2=/usr/include -DFREETYPE_INCLUDE_DIR_ft2build=/usr/include/freetype2 -DGLES_INCLUDE_DIR=/opt/vc/include -DGLES_LIBRARY=/opt/vc/lib/libGLESv1_CM.so -DSFML_OPENGL_ES=1 ..
 sudo make install
-```````
-
+    ```````
 4.  Build Attract-Mode
-```````
+    ```````
 cd ~/develop
 git clone --depth 1 https://github.com/mickelson/attract attract
 cd attract
 make
 sudo make install
-```````
+    ```````
 
-Image display can be fixed by adding:
+If all those steps worked, then it should be ready to go!  There is some image display corruption that can be fixed by adding:
 
 ```````
 framebuffer_depth=32
