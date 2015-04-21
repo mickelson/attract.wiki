@@ -5,10 +5,17 @@ Welcome to the Attract-Mode wiki!  This wiki is intended to be by users, for use
 * [[Additional Plug-Ins]]
 
 ### HOWTOs:
+##### filter-related:
 * [[Example filters]]
+
+##### layout-related:
 * [[Layouts - Advanced Lists]]
+* Figuring out x,y coordinates on an image: [http://getspritexy.com/](http://getspritexy.com/)
+
+##### compiling:
 * [[Compiling on Debian Wheezy (stable)]]
 * [[Compiling on Arch Linux]]
+* [[Compiling on the Raspberry Pi (Rasbian Wheezy)]]
 
 ### Links:
 * Attract-Mode Website: [http://attractmode.org](http://attractmode.org), Ohloh entry: [https://www.ohloh.net/p/attract](https://www.ohloh.net/p/attract)
