@@ -18,6 +18,7 @@ git clone --depth 1 https://github.com/mickelson/SFML sfml-pi
 mkdir sfml-pi/build;cd sfml-pi/build
 cmake -DEGL_INCLUDE_DIR=/opt/vc/include -DEGL_LIBRARY=/opt/vc/lib/libEGL.so -DFREETYPE_INCLUDE_DIR_freetype2=/usr/include -DFREETYPE_INCLUDE_DIR_ft2build=/usr/include/freetype2 -DGLES_INCLUDE_DIR=/opt/vc/include -DGLES_LIBRARY=/opt/vc/lib/libGLESv1_CM.so -DSFML_BCMHOST=1 ..
 sudo make install
+sudo ldconfig
     ```````
 
 *  Build Attract-Mode
