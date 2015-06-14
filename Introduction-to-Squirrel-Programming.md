@@ -102,7 +102,7 @@ We'll walk through adding each of these to your layout one by one.
 ##Text
 We'll start by adding a single text object that contains the game title. Add the following line to your layout.nut file:
 ```
-local title = fe.add_text( "[Title]", 0, 0, fe.layout.width, 30 );
+local title = fe.add_text( "[Title]", 0, 10, fe.layout.width, 35 );
 ```
 Here we running the fe.add_text function telling it the text we want, the x, y coordinates on the screen and the width, height of the text object. We assigned the result to the title variable. We used a special fe variable to set the width to the full width of our layout.
 
@@ -118,7 +118,7 @@ Your layout.nut should now look like this:
 ```
 fe.layout.width = 640;
 fe.layout.height = 480;
-local title = fe.add_text( "[Title]", 0, 0, fe.layout.width, 30 );
+local title = fe.add_text( "[Title]", 0, 10, fe.layout.width, 35 );
 title.set_rgb( 0, 255, 0 );
 ```
 Save your layout.nut file. Open Attract-Mode, hit TAB (for Settings), select your current Display and change the layout to the one you created (as named by the folder you created). Hit ESC to go back to your layout and you should see a single text line at the top-left of your screen. Using up and down this will change the current game.
@@ -132,17 +132,17 @@ Attract-Mode makes displaying artwork easy by having the user specify their artw
 
 Let's add the snap artwork to our layout. Add the following to your layout.nut:
 ```
-local snap = fe.add_artwork( "snap", 320, 50, 320, 240 );
+local snap = fe.add_artwork( "snap", 338, 70, 287, 214 );
 ```
-Notice we specified the "snap" artwork. We made it 320x240. We set x to 320 (so it be on the right side of the 640 width layout) and set y to 50 (20px lower than our title height).
+Notice we specified the "snap" artwork. We set it to some pretty specific sizes here - you'll see why later. Basically though, the snap x (338) is set a little past the center of the 640 width layout, and snap y (70) down a bit from the top (so it won't overlap with the title).
 
 Your layout.nut should now look like this:
 ```
 fe.layout.width = 640;
 fe.layout.height = 480;
-local title = fe.add_text( "[Title]", 0, 0, fe.layout.width, 30 );
+local title = fe.add_text( "[Title]", 0, 10, fe.layout.width, 35 );
 title.set_rgb( 0, 255, 0 );
-local snap = fe.add_artwork( "snap", 320, 50, 320, 240 );
+local snap = fe.add_artwork( "snap", 338, 70, 287, 214 );
 ```
 Save your layout.nut and open Attract-Mode again. You should now see your snap or video of the selected game. If you don't, make sure you have the correct location for the snap artwork path in your Emulator configuration.
 
@@ -151,19 +151,21 @@ A full list of what you can alter with the Artwork object can be found [here](ht
 ##Listbox
 A Listbox creates a simple list of games that can be navigated in our layout. . Add the following lines to your layout.nut:  
 ```
-local list = fe.add_listbox( 0, 50, 300, 590 );
+local list = fe.add_listbox( 9, 75, 311, 385 );
 list.rows = 20;
 list.charsize = 16;
 ```
-Here we are adding the listbox below the title (y = 50), 300 wide (stop 20px before the snap) and 590 height (640 - 50). We are also setting some listbox variables - rows is how many games will be displayed in the list, and charsize is the font size of each text item.
+Again we have some specific sizes here. x is a little off the left side, y is a bit down from the top (not to overlap with the title), and the width and height makes it fit in the lower left side of the layout.  
+
+We are also setting some listbox variables - rows is how many games will be displayed in the list, and charsize is the font size of each text item.
 
 Save your layout.nut file. It should now look like this:
 ```
 fe.layout.width = 640;
 fe.layout.height = 480;
-local title = fe.add_text( "[Title]", 0, 0, fe.layout.width, 30 );
+local title = fe.add_text( "[Title]", 0, 10, fe.layout.width, 35 );
 title.set_rgb( 0, 255, 0 );
-local snap = fe.add_artwork( "snap", 320, 50, 320, 240 );
+local snap = fe.add_artwork( "snap", 338, 70, 287, 214 );
 local list = fe.add_listbox( 0, 50, 300, 590 );
 list.rows = 20;
 list.charsize = 16;
@@ -172,6 +174,55 @@ list.charsize = 16;
 A full list of what you can alter with the ListBox object can be found [here](https://github.com/mickelson/attract/blob/master/Layouts.md#ListBox).  
 
 ##Image
+Artwork images are automatically found from the path provided by the user - but you can add any image to your layout.
+
+We'll add a background image to the layout. BUT - we have to be careful. Objects in Attract-Mode are drawn in the order that you add them in your layout. This means if we add a background image AFTER our other objects, it will be drawn ON TOP. Since we don't want that - at least for now :) - we will add this line ABOVE all the other objects. Add these lines *above* your title object in your layout.nut:
+```
+local bg = fe.add_image( "bg.png", 0, 0, fe.layout.width, fe.layout.height );
+bg.set_rgb( 0, 100, 230 );
+```
+This will now look for a 'bg.png' file in your layout folder. If it doesn't exist, the image won't show up. You can use [this bg.png](https://github.com/liquid8d/attract-extra/raw/master/layouts/intro/bg.png
+) file I created just for this layout or you can add your own. You can change the filename if you want. But make sure to copy it into your layout folder.  
+
+Your layout.nut file should now look like:
+```
+fe.layout.width = 640;
+fe.layout.height = 480;
+local bg = fe.add_image( "bg.png", 0, 0, fe.layout.width, fe.layout.height );
+bg.set_rgb( 0, 100, 230 );
+local title = fe.add_text( "[Title]", 0, 10, fe.layout.width, 35 );
+title.set_rgb( 0, 255, 0 );
+local snap = fe.add_artwork( "snap", 338, 70, 287, 214 );
+local list = fe.add_listbox( 9, 75, 311, 385 );
+list.rows = 20;
+list.charsize = 14;
+```
+
+Save your layout.nut file and run Attract-Mode again. Now you should see all your objects, with a background!
+
+##Wrapup
+Now we have a pretty functional layout. Let's add a couple finishing touches:
+
+If you used the bg.png provided here, you'll notice there is an open space for an image or text. Let's add  another artwork at the end of your layout.nut file:
+```
+local marquee = fe.add_artwork( "marquee", 338, 303, 287, 75 );
+marquee.preserve_aspect_ratio = true;
+```
+We'll also use a special variable called 'preserve_aspect_ratio' which makes the image fit in our specified size, but doesn't *stretch* it.
+
+And we'll add some text information right below the marquee:
+```
+fe.add_text("[DisplayName]", 338, 385, 300, 20);
+fe.add_text("[FilterName]", 338, 405, 300, 20);
+fe.add_text("[ListEntry] of [ListSize]", 338, 425, 300, 30);
+```
+Notice all of our text uses special strings enclosed in brackets. This means Attract-Mode will fill in the correct information when you go through your games. You can put your own text in there if you want, or combine multiple [Magic Tokens](https://github.com/mickelson/attract/blob/master/Layouts.md#magic) with regular text.
+
+![Intro Layout](https://raw.githubusercontent.com/liquid8d/attract-extra/master/extras/intro-layout.png)
+
+Hey! Looks pretty good. Play around with some of the objects *properties* until you have everything the way you like. You can remove any of the objects we put in, or add more if you want.  
+
+Next we'll get to some more advanced stuff.
 
 #Plugins
 *Coming Soon*
