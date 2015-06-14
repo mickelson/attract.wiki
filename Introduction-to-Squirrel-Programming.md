@@ -123,7 +123,7 @@ title.set_rgb( 0, 255, 0 );
 ```
 Save your layout.nut file. Open Attract-Mode, hit TAB (for Settings), select your current Display and change the layout to the one you created (as named by the folder you created). Hit ESC to go back to your layout and you should see a single text line at the top-left of your screen. Using up and down this will change the current game.
 
-A full list of what you can alter with a text object can be found [here](https://github.com/mickelson/attract/blob/master/Layouts.md#Text).
+A full list of what you can alter with a Text object can be found [here](https://github.com/mickelson/attract/blob/master/Layouts.md#Text).
 
 That's it! You made your first layout. Just a text with the title isn't very fancy. Let's spruce it up.
 
@@ -142,13 +142,34 @@ fe.layout.width = 640;
 fe.layout.height = 480;
 local title = fe.add_text( "[Title]", 0, 0, fe.layout.width, 30 );
 title.set_rgb( 0, 255, 0 );
-local snap = fe.add_artwork( "snap", 320, 30, 320, 240 );
+local snap = fe.add_artwork( "snap", 320, 50, 320, 240 );
 ```
 Save your layout.nut and open Attract-Mode again. You should now see your snap or video of the selected game. If you don't, make sure you have the correct location for the snap artwork path in your Emulator configuration.
 
-A full list of what you can alter with the artwork object can be found [here](https://github.com/mickelson/attract/blob/master/Layouts.md#Artwork).  
+A full list of what you can alter with the Artwork object can be found [here](https://github.com/mickelson/attract/blob/master/Layouts.md#Artwork).  
 
 ##Listbox
+A Listbox creates a simple list of games that can be navigated in our layout. . Add the following lines to your layout.nut:  
+```
+local list = fe.add_listbox( 0, 50, 300, 590 );
+list.rows = 20;
+list.charsize = 16;
+```
+Here we are adding the listbox below the title (y = 50), 300 wide (stop 20px before the snap) and 590 height (640 - 50). We are also setting some listbox variables - rows is how many games will be displayed in the list, and charsize is the font size of each text item.
+
+Save your layout.nut file. It should now look like this:
+```
+fe.layout.width = 640;
+fe.layout.height = 480;
+local title = fe.add_text( "[Title]", 0, 0, fe.layout.width, 30 );
+title.set_rgb( 0, 255, 0 );
+local snap = fe.add_artwork( "snap", 320, 50, 320, 240 );
+local list = fe.add_listbox( 0, 50, 300, 590 );
+list.rows = 20;
+list.charsize = 16;
+```
+
+A full list of what you can alter with the ListBox object can be found [here](https://github.com/mickelson/attract/blob/master/Layouts.md#ListBox).  
 
 ##Image
 
