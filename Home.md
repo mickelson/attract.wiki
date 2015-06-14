@@ -3,6 +3,7 @@ Welcome to the Attract-Mode wiki!  This wiki is intended to be by users, for use
 ### Wiki Pages:
 * [[Additional Layouts]]
 * [[Additional Plug-Ins]]
+* [[Introduction to Squirrel Programming]]
 
 ### HOWTOs:
 ##### Filters:
