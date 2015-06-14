@@ -70,10 +70,90 @@ A full list of the functions and variables that can be found using **fe** can be
 We will use the *fe* table as we go on, so you can reference that if you want to know more about a certain variable or function we use.
 
 #Layouts
-*Coming Soon*
+Now that we understand a bit about Squirrel, we can start creating layouts. In a nutshell, a layout controls what objects are displayed on the screen and where, but they can do much more.
+
+##First Steps
+*Create a folder*  
+Layouts are stored in your Attract-Mode folder in the ***layouts/*** folder. All layouts should be in their own folder - the only exception is the screensaver.nut which is the layout file for the frontend screensaver.
+
+*Create a layout.nut file*  
+For a layout to work, you must create a file named layout.nut in your layout folder. This is where we will write a script to describe our layout. Open your layout.nut file in any text editor. Any will do, but a list of recommended editors can be found [here](http://forum.attractmode.org/index.php?topic=213.0).
+
+First, we want to make sure that our layout will work correctly regardless of someones resolution, so the first thing we will do is tell *fe* we want the layout to be a specific resolution.
+
+In your layout.nut file add the following lines:
+```
+fe.layout.width = 640;
+fe.layout.height = 480;
+```
+While you don't *have* to specify the layout width/height - it would default to your screen resolution which may be different for each user. This ensures that Attract-Mode will scale your layout for other users to fit the resolution that you designed the layout for.
+
+The next thing we want to do is add some objects to our layout. *At least one object must be added for a layout to be shown*.
+
+Using the fe table described above, Attract-Mode provides function to do exactly that:
+```
+fe.add_text( str, x, y, w, h );
+fe.add_artwork( art, x, y, w, h );
+fe.add_listbox( x, y, w, h);
+fe.add_image( img, x, y, w, h );
+```
+We'll walk through adding each of these to your layout one by one.
+
+##Text
+We'll start by adding a single text object that contains the game title. Add the following line to your layout.nut file:
+```
+local title = fe.add_text( "[Title]", 0, 0, fe.layout.width, 30 );
+```
+Here we running the fe.add_text function telling it the text we want, the x, y coordinates on the screen and the width, height of the text object. We assigned the result to the title variable. We used a special fe variable to set the width to the full width of our layout.
+
+While we don't *have* to assign the functions result to a variable, this will allow us to access the text object further in our code.
+
+Since we have the text object (title), we can now use the Attract-Mode functions and variables for a Text object. Add this line to your layout.nut:
+```
+title.set_rgb( 0, 255, 0 );
+```
+This will set the title text color to bright green ( 0 Red, 255 Green (max), 0 Blue)  
+
+Your layout.nut should now look like this:
+```
+fe.layout.width = 640;
+fe.layout.height = 480;
+local title = fe.add_text( "[Title]", 0, 0, fe.layout.width, 30 );
+title.set_rgb( 0, 255, 0 );
+```
+Save your layout.nut file. Open Attract-Mode, hit TAB (for Settings), select your current Display and change the layout to the one you created (as named by the folder you created). Hit ESC to go back to your layout and you should see a single text line at the top-left of your screen. Using up and down this will change the current game.
+
+A full list of what you can alter with a text object can be found [here](https://github.com/mickelson/attract/blob/master/Layouts.md#Text).
+
+That's it! You made your first layout. Just a text with the title isn't very fancy. Let's spruce it up.
+
+##Artwork
+Attract-Mode makes displaying artwork easy by having the user specify their artwork folders. By default for Mame: the flyer, marquee, snap and wheel folders are supplied asking the user to tell it where the artwork for each is. More can be added, though!
+
+Let's add the snap artwork to our layout. Add the following to your layout.nut:
+```
+local snap = fe.add_artwork( "snap", 320, 50, 320, 240 );
+```
+Notice we specified the "snap" artwork. We made it 320x240. We set x to 320 (so it be on the right side of the 640 width layout) and set y to 50 (20px lower than our title height).
+
+Your layout.nut should now look like this:
+```
+fe.layout.width = 640;
+fe.layout.height = 480;
+local title = fe.add_text( "[Title]", 0, 0, fe.layout.width, 30 );
+title.set_rgb( 0, 255, 0 );
+local snap = fe.add_artwork( "snap", 320, 30, 320, 240 );
+```
+Save your layout.nut and open Attract-Mode again. You should now see your snap or video of the selected game. If you don't, make sure you have the correct location for the snap artwork path in your Emulator configuration.
+
+A full list of what you can alter with the artwork object can be found [here](https://github.com/mickelson/attract/blob/master/Layouts.md#Artwork).  
+
+##Listbox
+
+##Image
 
 #Plugins
 *Coming Soon*
 
-##Modules
+#Modules
 *Coming Soon*
