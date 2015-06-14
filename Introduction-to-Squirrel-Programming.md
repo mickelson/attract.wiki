@@ -184,6 +184,8 @@ bg.set_rgb( 0, 100, 230 );
 This will now look for a 'bg.png' file in your layout folder. If it doesn't exist, the image won't show up. You can use [this bg.png](https://github.com/liquid8d/attract-extra/raw/master/layouts/intro/bg.png
 ) file I created just for this layout or you can add your own. You can change the filename if you want. But make sure to copy it into your layout folder.  
 
+We also set the color on the image. Yep! Any grey-scale colors will be altered based on the color you put.
+
 Your layout.nut file should now look like:
 ```
 fe.layout.width = 640;
@@ -201,8 +203,15 @@ list.charsize = 14;
 Save your layout.nut file and run Attract-Mode again. Now you should see all your objects, with a background!
 
 ##Wrapup
-Now we have a pretty functional layout. Let's add a couple finishing touches:
+Now we have a pretty functional layout. Let's add a couple finishing touches:  
 
+*List selected background color*  
+The default background color for our list doesn't match the green that we used for our background, so we'll change it:
+```
+list.set_selbg_rgb(30,180,30);
+```
+
+*Add a Marquee*  
 If you used the bg.png provided here, you'll notice there is an open space for an image or text. Let's add  another artwork at the end of your layout.nut file:
 ```
 local marquee = fe.add_artwork( "marquee", 338, 303, 287, 75 );
@@ -210,13 +219,14 @@ marquee.preserve_aspect_ratio = true;
 ```
 We'll also use a special variable called 'preserve_aspect_ratio' which makes the image fit in our specified size, but doesn't *stretch* it.
 
-And we'll add some text information right below the marquee:
+*Add Information Text*  
+Finally, we'll add some text information right below the marquee:
 ```
 fe.add_text("[DisplayName]", 338, 385, 300, 20);
 fe.add_text("[FilterName]", 338, 405, 300, 20);
 fe.add_text("[ListEntry] of [ListSize]", 338, 425, 300, 30);
 ```
-Notice all of our text uses special strings enclosed in brackets. This means Attract-Mode will fill in the correct information when you go through your games. You can put your own text in there if you want, or combine multiple [Magic Tokens](https://github.com/mickelson/attract/blob/master/Layouts.md#magic) with regular text.
+I didn't set these as variables, because I'm not changing any of their *properties*. Notice all of our text uses special strings enclosed in brackets. This means Attract-Mode will fill in the correct information when you go through your games. You can put your own text in there if you want, or combine multiple [Magic Tokens](https://github.com/mickelson/attract/blob/master/Layouts.md#magic) with regular text.
 
 ![Intro Layout](https://raw.githubusercontent.com/liquid8d/attract-extra/master/extras/intro-layout.png)
 
