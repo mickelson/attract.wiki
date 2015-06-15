@@ -234,6 +234,142 @@ Hey! Looks pretty good. Play around with some of the objects *properties* until 
 
 Next we'll get to some more advanced stuff.
 
+##Additional Squirrel
+TODO:  
+* arrays
+* if/elseif/else
+* for/foreach
+* switch/case
+
+##Config
+Layouts can have configuration options that the user can change under 'Layout Options' when using your layout. These can be added in your layout.nut in a special format:
+
+```
+class UserConfig </ help="Intro Layout Options" />
+{
+	</ label="Color", help="The theme color", options="Green,Red,Blue" order=1 />
+	color="Green";
+}
+```
+The config creates a *class* that will contain user settings - with specific syntax to describe the help text and each configuration option. Notice each description starts with </ and ends with />. The help description immediately following UserConfig is the help text that shows at the bottom of the LayoutOptions screen when no option is currently selected. Each option is described within the curly braces.
+
+When adding options there is certain information you can provide:
+* label: The name of the option, displayed in Layout Options
+* help: The help text shown at the bottom of the Layout Options screen
+* options: User selectable options. Each option should be followed by a comma, no spaces. This is optional. If it is not provided, the option will be a text input for the user
+* order: The order this option will shown in the Layout Options screen
+
+Immediately following the description of our option - we specify a variable with it's default value. We will be able to find out later what the user has set this to, and make changes in our layout based on that.
+
+Above, we have added an option for theme color to our layout. If you remember before, we set the background image color - and we're going to make that an option for the user.  
+
+Copy the above code at the top of your layout.nut file.  
+
+Save your layout.nut and start Attract-Mode. Hit TAB, select your Display and go to Layout Options. You should now see the option we added. Changing it won't do anything yet, we have to add some code for that.  
+
+Back in your layout.nut, remove the lines with bg.set_rgb(), title.set_rgb, and list.set_selbg_rgb().
+
+At the end of your layout.nut, add these lines:
+```
+local config = fe.get_config();
+if ( config["color"] == "Red" )
+{
+   bg.set_rgb( 170, 10, 50 );
+   title.set_rgb( 255, 0, 0 );
+   list.set_selbg_rgb( 180, 30, 30 );
+} else if ( config["color"] == "Blue" )
+{
+  bg.set_rgb( 50, 10, 170 );
+  title.set_rgb( 0, 0, 255 );
+  list.set_selbg_rgb( 30, 30, 180 );
+} else {
+  //default to Green
+  bg.set_rgb( 10, 170, 50 );
+  title.set_rgb( 0, 255, 0 );
+  list.set_selbg_rgb( 30, 180, 30 );
+}
+```
+To access the color variable we put in the user config, we have to get the current settings with fe.get_config(). The get_config returns *table* with multiple values, which we will store in the config variable. To get get the color value, we use config["color"].  
+
+Next, we add an *if* statement. An if statement can check if something is true or something equals a certain value. Let's break it down:
+
+* *if* our color config value equals (==) "Red", then we will set the color variables on our bg, title and list to red colors  
+
+* *else if* that is not the case, but it IS "Blue", set color variables to blue  
+
+* *else* (not "Red" or "Blue"), use the default "Green" and set it to green colors.
+
+Now, if a user has set their color Layout option to Blue, it will go through the *if* statement and set the colors correctly.
+
+Here's what your layout should look like at this point:
+```
+class UserConfig </ help="Intro Layout Options" />
+{
+	</ label="Color", help="The theme color", options="Green,Red,Blue" order=1 />
+	color="Green";
+}
+
+fe.layout.width = 640;
+fe.layout.height = 480;
+
+local bg = fe.add_image( "bg.png", 0, 0, fe.layout.width, fe.layout.height );
+
+local title = fe.add_text( "[Title]", 0, 10, fe.layout.width, 35 );
+title.set_rgb( 0, 255, 0 );
+
+local snap = fe.add_artwork( "snap", 338, 70, 287, 214 );
+
+local list = fe.add_listbox( 9, 75, 311, 385 );
+list.rows = 20;
+list.charsize = 14;
+list.set_selbg_rgb(30,180,30);
+
+local marquee = fe.add_artwork( "marquee", 338, 303, 287, 75 );
+marquee.preserve_aspect_ratio = true;
+
+fe.add_text("[DisplayName]", 338, 385, 300, 20);
+fe.add_text("[FilterName]", 338, 405, 300, 20);
+fe.add_text("[ListEntry] of [ListSize]", 338, 425, 300, 30);
+
+local config = fe.get_config();
+if ( config["color"] == "Red" )
+{
+   bg.set_rgb( 170, 10, 50 );
+   title.set_rgb( 255, 0, 0 );
+   list.set_selbg_rgb( 180, 30, 30 );
+} else if ( config["color"] == "Blue" )
+{
+  bg.set_rgb( 50, 10, 170 );
+  title.set_rgb( 0, 0, 255 );
+  list.set_selbg_rgb( 30, 30, 180 );
+} else {
+  //default to Green
+  bg.set_rgb( 10, 170, 50 );
+  title.set_rgb( 0, 255, 0 );
+  list.set_selbg_rgb( 30, 180, 30 );
+}
+```
+
+That's it! We made a pretty neat Layout Option. You can make other options that the user can setup - and then change your layout based on user preferences creating a flexible layout.
+
+##Sound
+
+##Orientation
+
+##Callbacks
+
+###Transition Callback
+
+###Tick Callback
+
+## Modules and External Scripts
+TODO:  
+* fe.load_module()
+* fe.do_nut()
+
+##Advanced Squirrel (Part 2)
+class
+
 #Plugins
 *Coming Soon*
 
