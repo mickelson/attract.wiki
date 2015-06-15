@@ -30,6 +30,22 @@ Variables can be stored **local** to the script, or stored in the Squirrel *root
 
 Note that each variable line ends with a semi-colon as with most programming languages.  
 
+###Comments
+Code without comments is bad, mmkkaay? When you write a program, or script - you want to make sure you describe what you are doing. All programming languages provide a way to add comments to your code. For squirrel, there is a single line comment and multi-line comment:
+```
+//this is a single line comment
+```
+Just put double forward slash in front of your comment for a single line comment. This can even be after your semi-colon. As soon as Squirrel see the // it ignores the rest of the line as a comment.
+```
+/*
+This is a multiple line comment.
+We can go into more detail with this.
+*/
+```
+Multi-line comments are started with /* and continue multiple lines until it reaches */ which ends your comment.  
+
+If you want to learn to code, or just make life easier when creating your layout - *get in the habit of commenting*! It helps in case you forget something, and even more if someone else is trying to figure out what you did!
+
 ###Functions
 A function is a way to separate a block of code that performs a certain function. You might make a 'debug' function that prints some text:  
 ```
