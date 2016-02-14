@@ -30,11 +30,18 @@ make
 sudo make install
     ```````
 
-If all those steps worked, then it should be ready to go!  There is some image display corruption that can be fixed by adding:
+If all those steps worked, then it should be ready to go!
+
+# Additional Notes
+
+*   There is some image display corruption that can be fixed by adding:
 
 ```````
 framebuffer_depth=32
 ```````
-to the config file in the /boot folder.
+    to the config file in the /boot folder.
+
+*   FFmpeg can be built with MMAL support to get hardware accelerated video decoding: https://ubuntu-mate.community/t/tutorial-build-or-download-ffmpeg-libavcodec-with-mmal-support-hardware-acceleration-video-decoding/3565 
+
 
 [Forum Thread](http://forum.attractmode.org/index.php?topic=107.0)
