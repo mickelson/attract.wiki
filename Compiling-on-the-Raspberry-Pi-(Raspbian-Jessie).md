@@ -18,7 +18,6 @@ apt-get install cmake libx11-dev libx11-xcb-dev libflac-dev libogg-dev libvorbis
 cd ~/develop
 git clone -b rpi https://github.com/mickelson/SFML sfml-pi
 mkdir sfml-pi/build;cd sfml-pi/build
-sudo cp /opt/vc/include/interface/vcos/pthreads/* /opt/vc/include/interface/vcos/
 cmake -DEGL_INCLUDE_DIR=/opt/vc/include -DEGL_LIBRARY=/opt/vc/lib/libEGL.so -DFREETYPE_INCLUDE_DIR_freetype2=/usr/include -DFREETYPE_INCLUDE_DIR_ft2build=/usr/include/freetype2 -DGLES_INCLUDE_DIR=/opt/vc/include -DGLES_LIBRARY=/opt/vc/lib/libGLESv1_CM.so -DSFML_OPENGL_ES=1 ..
 sudo make install
 sudo ldconfig
