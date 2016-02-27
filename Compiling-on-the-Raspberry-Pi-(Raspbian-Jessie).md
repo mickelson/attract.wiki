@@ -47,3 +47,15 @@ framebuffer_depth=32
 
 
 [Forum Thread](http://forum.attractmode.org/index.php?topic=107.0)
+
+## Notes for RetroPie
+
+Attract mode needs an X environment to run (which RetroPie does not ship with)
+
+to get it to work you can do 
+
+```
+sudo apt-get install xinit
+```
+
+then to start attract mode you type `xinit attract` in the terminal
