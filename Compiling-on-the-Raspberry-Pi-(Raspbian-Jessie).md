@@ -46,19 +46,21 @@ If all those steps worked, then it should be ready to go!
 
 An alternative version that requires running the X environment can be installed.  In addition to the dependencies installed in the instructions above, you would also need to install the following:
 
-    ```````
+```
 sudo apt-get install libx11-dev libx11-xcb-dev libxcb-randr0-dev libxcb-image0-dev libxcb-util0-dev libxcb-ewmh-dev libxcb-keysyms1-dev libxcb-icccm4-dev libxrandr2 libxrandr-dev libgles2-mesa-dev
-    ```````
+```
 
 An instead of installing "sfml-pi" above, install an alternative (X dependent) version of SFML as follows:
-    ```````
+
+```
 cd ~/develop
 it clone -b rpi https://github.com/mickelson/SFML sfml
 mkdir sfml/build;cd sfml/build
 cmake -DEGL_INCLUDE_DIR=/opt/vc/include -DEGL_LIBRARY=/opt/vc/lib/libEGL.so -DFREETYPE_INCLUDE_DIR_freetype2=/usr/include -DFREETYPE_INCLUDE_DIR_ft2build=/usr/include/freetype2 -DGLES_INCLUDE_DIR=/opt/vc/include -DGLES_LIBRARY=/opt/vc/lib/libGLESv1_CM.so -DSFML_BCMHOST=1 -DSFML_OPENGL_ES=1 ..
 sudo make install
 sudo ldconfig
-    ```````
+```
+
 (Its possible you may need to patch some sfml libraries first from [here](http://forum.attractmode.org/index.php?topic=523.msg3671#msg3671)
 
 ## Notes for RetroPie
