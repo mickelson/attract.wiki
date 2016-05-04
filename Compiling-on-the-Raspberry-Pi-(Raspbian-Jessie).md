@@ -36,13 +36,7 @@ If all those steps worked, then it should be ready to go!
 # Additional Notes
 
 *   Add the parameter "-j4" when you run make on a pi2 or pi3 to speed the build significantly
-*   There is some image display corruption that can be fixed by adding:
-
-```````
-framebuffer_depth=32
-```````
-    to the config file in the /boot folder.
-
+*   If you get image display corruption, try adding `framebuffer_depth=32` to the config file in the /boot folder.
 *   FFmpeg can be built with MMAL support to get hardware accelerated video decoding on the pi: https://ubuntu-mate.community/t/tutorial-build-or-download-ffmpeg-libavcodec-with-mmal-support-hardware-acceleration-video-decoding/3565 
 
 [Forum Thread](http://forum.attractmode.org/index.php?topic=107.0)
