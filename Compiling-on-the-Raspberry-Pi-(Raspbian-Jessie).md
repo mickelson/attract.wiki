@@ -42,15 +42,15 @@ If all those steps worked, then it should be ready to go!
 [Forum Thread 1](http://forum.attractmode.org/index.php?topic=107.0)
 [Forum Thread 2](http://forum.attractmode.org/index.php?topic=705.0)
 
-## Alternative version (X environment required)
+## Alternative version (X required)
 
-An alternative version that requires running the X environment can be installed.  In addition to the dependencies installed in the instructions above, you would also need to install the following:
+While the above version is what is recommended, an alternative version of Attract-Mode that requires running the X environment can be created instead.  In addition to the dependencies installed in the instructions above, you would also need to install the following:
 
 ```
 sudo apt-get install libx11-dev libx11-xcb-dev libxcb-randr0-dev libxcb-image0-dev libxcb-util0-dev libxcb-ewmh-dev libxcb-keysyms1-dev libxcb-icccm4-dev libxrandr2 libxrandr-dev libgles2-mesa-dev
 ```
 
-An instead of installing "sfml-pi" above, install an alternative (X dependent) version of SFML as follows:
+An instead of downloading and building "sfml-pi" above, follow these instructions instead:
 
 ```
 cd ~/develop
@@ -61,7 +61,7 @@ sudo make install
 sudo ldconfig
 ```
 
-(Its possible you may need to patch some sfml libraries first from [here](http://forum.attractmode.org/index.php?topic=523.msg3671#msg3671)
+(Its possible you may need to patch some sfml libraries first from [here](http://forum.attractmode.org/index.php?topic=523.msg3671#msg3671) )
 
 ## Notes for RetroPie
 
