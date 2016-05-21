@@ -19,6 +19,7 @@ Welcome to the Attract-Mode wiki!  This wiki is intended to be by users, for use
 * [[Compiling on Arch Linux]]
 * [[Compiling on the Raspberry Pi (Raspbian Jessie)]]
 * [[Compiling on the Raspberry Pi (Raspbian Wheezy)]]
+* [[Compiling on Ubuntu Xenial Xerus (16.04 LTS) amd64 desktop]]
 
 ### Links:
 * Attract-Mode Website: [http://attractmode.org](http://attractmode.org), Ohloh entry: [https://www.ohloh.net/p/attract](https://www.ohloh.net/p/attract)
