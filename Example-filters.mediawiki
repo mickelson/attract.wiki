@@ -71,3 +71,58 @@ Filter out anything marked as a clone in MAME/MESS lists.
 	filter               "No Clones"
 		rule                 CloneOf not_equals .*
 </pre>
+===Categories sorting===
+Requires CATVER.INI. A global filter for all filters in the same Display is present at the beginning. it is applied to every filters in the same Display.
+<pre>
+	global_filter        
+		rule                 CloneOf not_equals .*
+		rule                 Status equals good|imperfect
+		rule                 Status not_equals preliminary
+		rule                 Players contains 1|2
+		rule                 Category not_contains Electromechanical|Tabletop|Casino|Quiz|Mahjong|Computer|Microcomputer|Test|Portable|Console|Handheld|Device|Training Board|Synthesiser|Clock|Document Processors
+		rule                 Category not_equals Misc.|Quiz / Korean|Electromechanical / Reels|Casino / Cards|Casino / Reels
+		rule                 Title not_contains bootleg|prototype
+		rule                 Manufacturer not_contains bootleg
+		rule                 Year not_contains ?
+		#rule                 DisplayType equals raster|vector
+		#rule                 Control contains joystick
+		#rule                 Control contains 2-way|4-way|8-way
+		#rule                 Control not_contains keyboard|mouse|trackball
+			
+	filter               All
+	
+	filter               Favourites
+		rule                 Favourite equals 1
+	filter               "Most Played Games"
+		sort_by              PlayedCount
+		reverse_order        true
+		rule                 PlayedCount not_contains 0
+	filter               "Breakout"
+		rule                 Category contains Ball & Paddle|Breakout
+	filter               Casino
+		rule                 Category contains Casino
+	filter               Driving
+		rule                 Category contains Driving|Biking|Motorcycle
+	filter               Fighter
+		rule                 Category contains Fighter
+	filter               Mature
+		rule                 Category contains Mature
+	filter               "Maze Games"
+		rule                 Category equals Maze
+	filter               Mini-Games
+		rule                 Category contains Mini-Games
+	filter               Pinball
+		rule                 Category contains Pinball
+	filter               Platform
+		rule                 Category contains Platform
+	filter               Puzzle
+		rule                 Category contains Puzzle
+	filter               Rhythm
+		rule                 Category contains Rhythm
+	filter               Shooter
+		rule                 Category contains Shooter
+	filter               Sports
+		rule                 Category contains Sports
+	filter               Tabletop
+		rule                 Category contains Tabletop
+</pre>
