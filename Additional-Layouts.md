@@ -30,7 +30,7 @@
 
 ***
 * [ArcadeBliss - Cab Edition] (http://forum.attractmode.org/index.php?topic=741.0)
-![ArcadeBliss - Cab Edition](http://forum.attractmode.org/index.php?action=dlattach;topic=741.0;attach=1032)
+![](http://forum.attractmode.org/index.php?action=dlattach;topic=741.0;attach=1032;image)
 
 ***
 ### Contributions welcome...
