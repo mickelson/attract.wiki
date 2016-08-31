@@ -28,7 +28,9 @@
 ![Warp](https://github.com/mickelson/attract-extra/blob/master/layouts/warp/thumb.png?raw=true)
 * [Warp](https://github.com/mickelson/attract-extra/tree/master/layouts/warp) - Starfield simulation.  Hook up an   analog joystick to steer!  For best results use this with the wireframe artworks posted by Le Chuck at the [BYOAC forum](http://forum.arcadecontrols.com/index.php/topic,137291.msg1420703.html#msg1420703)
 
-
+***
+* [ArcadeBliss - Cab Edition] (http://forum.attractmode.org/index.php?topic=741.0)
+![ArcadeBliss - Cab Edition](http://forum.attractmode.org/index.php?action=dlattach;topic=741.0;attach=1032;image)
 
 ***
 ### Contributions welcome...
