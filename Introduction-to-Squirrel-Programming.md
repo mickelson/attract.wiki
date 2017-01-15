@@ -372,11 +372,84 @@ That's it! We made a pretty neat Layout Option. You can make other options that 
 
 ##Orientation
 
-##Callbacks
+##Callbacks and Signals
+Attract Mode also provides the ability to hook your own functions into events that occur, aka callbacks. This means when certain events happen, you can specify a function that will run, allowing you to act on those events - making your layouts more dynamic.
 
 ###Transition Callback
+Transitions occur when the layout transitions to a new state in the layout. This may be when the user moves up or down the game list, switches to a new list, along with a few other events. [i]ttype[/i] here is the event, or transition, that is occurring.
 
-###Tick Callback
+This is handy if you need to show/hide objects ( set an objects alpha to 0 or 255 ) or retrieve updated game information to update your objects ( such as updating a text objects msg property) based on what is selected or just when the user switches to a new game or list.
+
+[code]
+function transition( ttype, var, transition_time )
+{
+   if ( ttype == Transition.StartLayout ) {
+      //do something when the layout is started
+   }
+   if ( ttype == Transition.FromOldSelection ) {
+      //do something when moving to a new game
+      //here, the var variable is the index offset of the game we are moving [i]from[/i]
+   }
+   return false;
+}
+
+//now hook your function as a transition callback
+fe.add_transition_callback(this, "on_transition")
+[/code]
+
+Notice that we have to return true or false here.. return false if your changes are immediate and no further action is required. Return true for the transition function to [i]keep being called[/i] until no further action is required. When that is done, the transition_time will be updated for each call. Be careful that you don't create an endless loop here, as it will crash the application.
+
+Read more about transition callbacks [here](https://github.com/mickelson/attract/blob/master/Layouts.md#add_transition_callback)
+
+###Ticks Callback
+The ticks callback runs constantly while your layout is running. This function will allow you to continually update something in your layout, or at least continually [i]check[/i] if something needs to be updated.
+
+[code]
+local txt_time = fe.add_text("", 0, 0, fe.layout.width, 20)
+function on_tick( tick_time )
+{
+   //here we can retrieve the system date and time, and update our text object to show it
+   local ttime = date()
+   txt_time.msg = format("%02d:%02d", ttime.hour, ttime.min)
+}
+//now hook your function as a ticks callback
+fe.add_ticks_callback(this, "on_tick")
+[/code]
+
+There is no return here... your tick function is called as often as possible, as to not affect the rest of Attract Modes operation. Since the ticks callback is constantly running, you want to avoid doing too much heavy lifting here, as it can dramatically slow down your layout.
+
+Read more about ticks callbacks [here](https://github.com/mickelson/attract/blob/master/Layouts.md#add_ticks_callback)
+
+###Signal Handler
+Signal handlers allow you to catch when a [i]signal[/i] is received by Attract Mode. A signal could be an application key such as back, up, down, left and select - or various other events that occur, such as when a menu is shown. The str variable passed to your function is the signal that was received:
+
+[code]
+function on_signal(str) {
+   if ( str == "custom1" ) {
+      //do something when the custom1 button is pressed
+   }
+   return false
+}
+//now hook our signal handler
+fe.add_signal_handler(this, "on_signal")
+[/code]
+
+Just like the transition callback, you need to specify a return value. Return false if your actions do not require any further processing. Return true to [i]continually run your function[/i] until no more processing is needed, then return false. Again, make sure your code does not cause an endless loop here, as it will crash the frontend.
+
+Signal handlers can also be [removed](https://github.com/mickelson/attract/blob/master/Layouts.md#remove_signal_handler) when they are no longer needed, to preserve resources.
+
+Read more about signal handlers [here](https://github.com/mickelson/attract/blob/master/Layouts.md#add_signal_handler)
+A complete list of sigals that can be received is [here](https://github.com/mickelson/attract/blob/master/Layouts.md#signal)
+
+###Sending Signals
+You can also send signals to Attract Mode to [i]trigger[/i] an action. At anytime in your code, you can do this with the fe.signal call:
+
+[code]
+   //send a signal to select a random game
+   fe.signal("random_game")
+[/code]
+
+Read more about sending signals and see a list of available signals [here](https://github.com/mickelson/attract/blob/master/Layouts.md#signal)
 
 ## Modules and External Scripts
 TODO:  
