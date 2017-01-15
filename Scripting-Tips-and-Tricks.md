@@ -58,3 +58,25 @@ You may be familiar with local values to initialize a variable, but these only m
 Funny thing is - EVERYTHING in squirrel - is stored in one big table. The fe variable is stored in the root table, which is why you have access to it from all scripts. Note the arrow-dash, which 'pushes' your value into the root table.
 
 HOWEVER, keep in mind that the global variables are shared - so you might run into naming conflicts with other modules or scripts that you are including, which could cause errors in your layout.
+
+#Screen Percentages
+A lot of layouts tend to use this flw and flh variables to shorten fe.layout.width and fe.layout.height, and make it easier to do percentages of the screen for object placement:
+```
+local flw = fe.layout.width
+local flh = fe.layout.height
+local text = fe.add_text("[Title]", 0, 0, flw * 0.5, flh * 0.01)
+```
+
+I like to use this per function, just a personal preference:
+```
+//use percentages
+local flw = fe.layout.width
+local flh = fe.layout.height
+::per <- function(percent, val) {
+    if ( percent == 0 ) return 0
+    return ( percent / 100.0 ) * val.tofloat()
+}
+
+local text = fe.add_text("[Title]", 0, 0, per(50, flw), per(1, flh))
+```
+Either method allows you to set percentages of the screen, which can simplify locations (no more fixed pixel locations!) and help when making your layout work with multiple aspect ratios. Keep in mind though - percentages might be okay for multiple horizontal aspects, but it's going to look a lot different (potentially unusable) if your percentages are for horizontal aspects and it is used on a vertical aspect.
