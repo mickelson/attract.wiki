@@ -31,8 +31,8 @@ It's helpful to have some basic programming understanding, but isn't required. S
 ### <a name="code-variables">Variables
 A variable is a way to store a value or a reference to something in your script.
 ```
-    local myInteger = 100;
-    ::myString = "This is global";
+    local myInteger = 100
+    ::myString = "This is global"
 ```
 A variable can be an **integer** (negative or positive number), a **float** (decimal number) a **string** (text), a **boolean** (true/false), **arrays** and **tables** (multiple values), **functions** (mini-script) or an instance to a **class** (a reference to an object). 
 
@@ -40,15 +40,15 @@ Variable names should be short but understandable - usually with a lowercase fir
 
 Variables can be stored **local** to the script, or stored in the Squirrel *root* table using :: in front of the variable name to be access globally from any script.
 
-Note that each variable line ends with a semi-colon as with most programming languages.  
+Each line [i]may[/i] end with a semi-colon as with most programming languages, but this [b]is not required[/b] unless you are combining multiple statements together on a single line.
 
 ### <a name="code-functions">Functions
 A function is a way to separate a block of code that performs a certain function. You might make a 'debug' function that prints some text:  
 ```
 function debug( text )
 {
-    print( "Debug: " + text + "\n" );
-    return true;
+    print( "Debug: " + text + "\n" )
+    return true
 }
 ```
 Functions can then be *called* anywhere else in the script, meaning you don't have to keep re-writing the code. 
@@ -90,7 +90,7 @@ If you want to learn to code, or just make life easier when creating your layout
 ## <a name="squirrel-binding">Frontend (fe) Binding
 To interact with Attract-Mode from a Squirrel script, an **fe** *table* is made accessible to you in any .nut file you create. A table contains variables and functions that will be useful to you. For example, if you want to know the directory your script or layout is running from:
 ```
-print( fe.script_dir + "\n" );
+print( fe.script_dir + "\n" )
 ```
 A full list of the functions and variables that can be found using **fe** can be seen at:
 [Layout and Plugin Programming Reference](https://github.com/mickelson/attract/blob/master/Layouts.md)
@@ -111,8 +111,8 @@ First, we want to make sure that our layout will work correctly regardless of so
 
 In your layout.nut file add the following lines:
 ```
-fe.layout.width = 640;
-fe.layout.height = 480;
+fe.layout.width = 640
+fe.layout.height = 480
 ```
 While you don't *have* to specify the layout width/height - it would default to your screen resolution which may be different for each user. This ensures that Attract-Mode will scale your layout for other users to fit the resolution that you designed the layout for.
 
@@ -120,17 +120,17 @@ The next thing we want to do is add some objects to our layout. *At least one ob
 
 Using the fe table described above, Attract-Mode provides function to do exactly that:
 ```
-fe.add_text( str, x, y, w, h );
-fe.add_artwork( art, x, y, w, h );
-fe.add_listbox( x, y, w, h);
-fe.add_image( img, x, y, w, h );
+fe.add_text( str, x, y, w, h )
+fe.add_artwork( art, x, y, w, h )
+fe.add_listbox( x, y, w, h)
+fe.add_image( img, x, y, w, h )
 ```
 We'll walk through adding each of these to your layout one by one.
 
 ## <a name="creating-text">Text
 We'll start by adding a single text object that contains the game title. Add the following line to your layout.nut file:
 ```
-local title = fe.add_text( "[Title]", 0, 10, fe.layout.width, 35 );
+local title = fe.add_text( "[Title]", 0, 10, fe.layout.width, 35 )
 ```
 Here we running the fe.add_text function telling it the text we want, the x, y coordinates on the screen and the width, height of the text object. We assigned the result to the title variable. We used a special fe variable to set the width to the full width of our layout.
 
@@ -138,16 +138,16 @@ While we don't *have* to assign the functions result to a variable, this will al
 
 Since we have the text object (title), we can now use the Attract-Mode functions and variables for a Text object. Add this line to your layout.nut:
 ```
-title.set_rgb( 0, 255, 0 );
+title.set_rgb( 0, 255, 0 )
 ```
 This will set the title text color to bright green ( 0 Red, 255 Green (max), 0 Blue)  
 
 Your layout.nut should now look like this:
 ```
-fe.layout.width = 640;
-fe.layout.height = 480;
-local title = fe.add_text( "[Title]", 0, 10, fe.layout.width, 35 );
-title.set_rgb( 0, 255, 0 );
+fe.layout.width = 640
+fe.layout.height = 480
+local title = fe.add_text( "[Title]", 0, 10, fe.layout.width, 35 )
+title.set_rgb( 0, 255, 0 )
 ```
 Save your layout.nut file. Open Attract-Mode, hit TAB (for Settings), select your current Display and change the layout to the one you created (as named by the folder you created). Hit ESC to go back to your layout and you should see a single text line at the top-left of your screen. Using up and down this will change the current game.
 
@@ -160,17 +160,17 @@ Attract-Mode makes displaying artwork easy by having the user specify their artw
 
 Let's add the snap artwork to our layout. Add the following to your layout.nut:
 ```
-local snap = fe.add_artwork( "snap", 338, 70, 287, 214 );
+local snap = fe.add_artwork( "snap", 338, 70, 287, 214 )
 ```
 Notice we specified the "snap" artwork. We set it to some pretty specific sizes here - you'll see why later. Basically though, the snap x (338) is set a little past the center of the 640 width layout, and snap y (70) down a bit from the top (so it won't overlap with the title).
 
 Your layout.nut should now look like this:
 ```
-fe.layout.width = 640;
-fe.layout.height = 480;
-local title = fe.add_text( "[Title]", 0, 10, fe.layout.width, 35 );
-title.set_rgb( 0, 255, 0 );
-local snap = fe.add_artwork( "snap", 338, 70, 287, 214 );
+fe.layout.width = 640
+fe.layout.height = 480
+local title = fe.add_text( "[Title]", 0, 10, fe.layout.width, 35 )
+title.set_rgb( 0, 255, 0 )
+local snap = fe.add_artwork( "snap", 338, 70, 287, 214 )
 ```
 Save your layout.nut and open Attract-Mode again. You should now see your snap or video of the selected game. If you don't, make sure you have the correct location for the snap artwork path in your Emulator configuration.
 
@@ -179,9 +179,9 @@ A full list of what you can alter with the Artwork object can be found [here](ht
 ## <a name="creating-listbox">Listbox
 A Listbox creates a simple list of games that can be navigated in our layout. . Add the following lines to your layout.nut:  
 ```
-local list = fe.add_listbox( 9, 75, 311, 385 );
-list.rows = 20;
-list.charsize = 16;
+local list = fe.add_listbox( 9, 75, 311, 385 )
+list.rows = 20
+list.charsize = 16
 ```
 Again we have some specific sizes here. x is a little off the left side, y is a bit down from the top (not to overlap with the title), and the width and height makes it fit in the lower left side of the layout.  
 
@@ -189,14 +189,14 @@ We are also setting some listbox variables - rows is how many games will be disp
 
 Save your layout.nut file. It should now look like this:
 ```
-fe.layout.width = 640;
-fe.layout.height = 480;
-local title = fe.add_text( "[Title]", 0, 10, fe.layout.width, 35 );
-title.set_rgb( 0, 255, 0 );
-local snap = fe.add_artwork( "snap", 338, 70, 287, 214 );
-local list = fe.add_listbox( 0, 50, 300, 590 );
-list.rows = 20;
-list.charsize = 16;
+fe.layout.width = 640
+fe.layout.height = 480
+local title = fe.add_text( "[Title]", 0, 10, fe.layout.width, 35 )
+title.set_rgb( 0, 255, 0 )
+local snap = fe.add_artwork( "snap", 338, 70, 287, 214 )
+local list = fe.add_listbox( 0, 50, 300, 590 )
+list.rows = 20
+list.charsize = 16
 ```
 
 A full list of what you can alter with the ListBox object can be found [here](https://github.com/mickelson/attract/blob/master/Layouts.md#ListBox).  
@@ -206,8 +206,8 @@ Artwork images are automatically found from the path provided by the user - but 
 
 We'll add a background image to the layout. BUT - we have to be careful. Objects in Attract-Mode are drawn in the order that you add them in your layout. This means if we add a background image AFTER our other objects, it will be drawn ON TOP. Since we don't want that - at least for now :) - we will add this line ABOVE all the other objects. Add these lines *above* your title object in your layout.nut:
 ```
-local bg = fe.add_image( "bg.png", 0, 0, fe.layout.width, fe.layout.height );
-bg.set_rgb( 0, 100, 230 );
+local bg = fe.add_image( "bg.png", 0, 0, fe.layout.width, fe.layout.height )
+bg.set_rgb( 0, 100, 230 )
 ```
 This will now look for a 'bg.png' file in your layout folder. If it doesn't exist, the image won't show up. You can use [this bg.png](https://github.com/liquid8d/attract-extra/raw/master/layouts/intro/bg.png
 ) file I created just for this layout or you can add your own. You can change the filename if you want. But make sure to copy it into your layout folder.  
@@ -216,16 +216,16 @@ We also set the color on the image. Yep! Any grey-scale colors will be altered b
 
 Your layout.nut file should now look like:
 ```
-fe.layout.width = 640;
-fe.layout.height = 480;
-local bg = fe.add_image( "bg.png", 0, 0, fe.layout.width, fe.layout.height );
-bg.set_rgb( 0, 100, 230 );
-local title = fe.add_text( "[Title]", 0, 10, fe.layout.width, 35 );
-title.set_rgb( 0, 255, 0 );
-local snap = fe.add_artwork( "snap", 338, 70, 287, 214 );
-local list = fe.add_listbox( 9, 75, 311, 385 );
-list.rows = 20;
-list.charsize = 14;
+fe.layout.width = 640
+fe.layout.height = 480
+local bg = fe.add_image( "bg.png", 0, 0, fe.layout.width, fe.layout.height )
+bg.set_rgb( 0, 100, 230 )
+local title = fe.add_text( "[Title]", 0, 10, fe.layout.width, 35 )
+title.set_rgb( 0, 255, 0 )
+local snap = fe.add_artwork( "snap", 338, 70, 287, 214 )
+local list = fe.add_listbox( 9, 75, 311, 385 )
+list.rows = 20
+list.charsize = 14
 ```
 
 Save your layout.nut file and run Attract-Mode again. Now you should see all your objects, with a background!
@@ -236,23 +236,23 @@ Now we have a pretty functional layout. Let's add a couple finishing touches:
 *List selected background color*  
 The default background color for our list doesn't match the green that we used for our background, so we'll change it:
 ```
-list.set_selbg_rgb(30,180,30);
+list.set_selbg_rgb(30,180,30)
 ```
 
 *Add a Marquee*  
 If you used the bg.png provided here, you'll notice there is an open space for an image or text. Let's add  another artwork at the end of your layout.nut file:
 ```
-local marquee = fe.add_artwork( "marquee", 338, 303, 287, 75 );
-marquee.preserve_aspect_ratio = true;
+local marquee = fe.add_artwork( "marquee", 338, 303, 287, 75 )
+marquee.preserve_aspect_ratio = true
 ```
 We'll also use a special variable called 'preserve_aspect_ratio' which makes the image fit in our specified size, but doesn't *stretch* it.
 
 *Add Information Text*  
 Finally, we'll add some text information right below the marquee:
 ```
-fe.add_text("[DisplayName]", 338, 385, 300, 20);
-fe.add_text("[FilterName]", 338, 405, 300, 20);
-fe.add_text("[ListEntry] of [ListSize]", 338, 425, 300, 30);
+fe.add_text("[DisplayName]", 338, 385, 300, 20)
+fe.add_text("[FilterName]", 338, 405, 300, 20)
+fe.add_text("[ListEntry] of [ListSize]", 338, 425, 300, 30)
 ```
 I didn't set these as variables, because I'm not changing any of their *properties*. Notice all of our text uses special strings enclosed in brackets. This means Attract-Mode will fill in the correct information when you go through your games. You can put your own text in there if you want, or combine multiple [Magic Tokens](https://github.com/mickelson/attract/blob/master/Layouts.md#magic) with regular text.
 
@@ -276,7 +276,7 @@ Layouts can have configuration options that the user can change under 'Layout Op
 class UserConfig </ help="Intro Layout Options" />
 {
 	</ label="Color", help="The theme color", options="Green,Red,Blue" order=1 />
-	color="Green";
+	color="Green"
 }
 ```
 The config creates a *class* that will contain user settings - with specific syntax to describe the help text and each configuration option. Notice each description starts with </ and ends with />. The help description immediately following UserConfig is the help text that shows at the bottom of the LayoutOptions screen when no option is currently selected. Each option is described within the curly braces.
@@ -299,22 +299,22 @@ Back in your layout.nut, remove the lines with bg.set_rgb(), title.set_rgb, and 
 
 At the end of your layout.nut, add these lines:
 ```
-local config = fe.get_config();
+local config = fe.get_config()
 if ( config["color"] == "Red" )
 {
-   bg.set_rgb( 170, 10, 50 );
-   title.set_rgb( 255, 0, 0 );
-   list.set_selbg_rgb( 180, 30, 30 );
+   bg.set_rgb( 170, 10, 50 )
+   title.set_rgb( 255, 0, 0 )
+   list.set_selbg_rgb( 180, 30, 30 )
 } else if ( config["color"] == "Blue" )
 {
-  bg.set_rgb( 50, 10, 170 );
-  title.set_rgb( 0, 0, 255 );
-  list.set_selbg_rgb( 30, 30, 180 );
+  bg.set_rgb( 50, 10, 170 )
+  title.set_rgb( 0, 0, 255 )
+  list.set_selbg_rgb( 30, 30, 180 )
 } else {
   //default to Green
-  bg.set_rgb( 10, 170, 50 );
-  title.set_rgb( 0, 255, 0 );
-  list.set_selbg_rgb( 30, 180, 30 );
+  bg.set_rgb( 10, 170, 50 )
+  title.set_rgb( 0, 255, 0 )
+  list.set_selbg_rgb( 30, 180, 30 )
 }
 ```
 To access the color variable we put in the user config, we have to get the current settings with fe.get_config(). The get_config returns *table* with multiple values, which we will store in the config variable. To get get the color value, we use config["color"].  
@@ -334,47 +334,47 @@ Here's what your layout should look like at this point:
 class UserConfig </ help="Intro Layout Options" />
 {
 	</ label="Color", help="The theme color", options="Green,Red,Blue" order=1 />
-	color="Green";
+	color="Green"
 }
 
-fe.layout.width = 640;
-fe.layout.height = 480;
+fe.layout.width = 640
+fe.layout.height = 480
 
-local bg = fe.add_image( "bg.png", 0, 0, fe.layout.width, fe.layout.height );
+local bg = fe.add_image( "bg.png", 0, 0, fe.layout.width, fe.layout.height )
 
-local title = fe.add_text( "[Title]", 0, 10, fe.layout.width, 35 );
-title.set_rgb( 0, 255, 0 );
+local title = fe.add_text( "[Title]", 0, 10, fe.layout.width, 35 )
+title.set_rgb( 0, 255, 0 )
 
-local snap = fe.add_artwork( "snap", 338, 70, 287, 214 );
+local snap = fe.add_artwork( "snap", 338, 70, 287, 214 )
 
-local list = fe.add_listbox( 9, 75, 311, 385 );
-list.rows = 20;
-list.charsize = 14;
-list.set_selbg_rgb(30,180,30);
+local list = fe.add_listbox( 9, 75, 311, 385 )
+list.rows = 20
+list.charsize = 14
+list.set_selbg_rgb(30,180,30)
 
-local marquee = fe.add_artwork( "marquee", 338, 303, 287, 75 );
-marquee.preserve_aspect_ratio = true;
+local marquee = fe.add_artwork( "marquee", 338, 303, 287, 75 )
+marquee.preserve_aspect_ratio = true
 
-fe.add_text("[DisplayName]", 338, 385, 300, 20);
-fe.add_text("[FilterName]", 338, 405, 300, 20);
-fe.add_text("[ListEntry] of [ListSize]", 338, 425, 300, 30);
+fe.add_text("[DisplayName]", 338, 385, 300, 20)
+fe.add_text("[FilterName]", 338, 405, 300, 20)
+fe.add_text("[ListEntry] of [ListSize]", 338, 425, 300, 30)
 
-local config = fe.get_config();
+local config = fe.get_config()
 if ( config["color"] == "Red" )
 {
-   bg.set_rgb( 170, 10, 50 );
-   title.set_rgb( 255, 0, 0 );
-   list.set_selbg_rgb( 180, 30, 30 );
+   bg.set_rgb( 170, 10, 50 )
+   title.set_rgb( 255, 0, 0 )
+   list.set_selbg_rgb( 180, 30, 30 )
 } else if ( config["color"] == "Blue" )
 {
-  bg.set_rgb( 50, 10, 170 );
-  title.set_rgb( 0, 0, 255 );
-  list.set_selbg_rgb( 30, 30, 180 );
+  bg.set_rgb( 50, 10, 170 )
+  title.set_rgb( 0, 0, 255 )
+  list.set_selbg_rgb( 30, 30, 180 )
 } else {
   //default to Green
-  bg.set_rgb( 10, 170, 50 );
-  title.set_rgb( 0, 255, 0 );
-  list.set_selbg_rgb( 30, 180, 30 );
+  bg.set_rgb( 10, 170, 50 )
+  title.set_rgb( 0, 255, 0 )
+  list.set_selbg_rgb( 30, 180, 30 )
 }
 ```
 
@@ -402,7 +402,7 @@ function transition( ttype, var, transition_time )
       //do something when moving to a new game
       //here, the var variable is the index offset of the game we are moving [i]from[/i]
    }
-   return false;
+   return false
 }
 
 //now hook your function as a transition callback
