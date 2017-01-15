@@ -40,7 +40,7 @@ Variable names should be short but understandable - usually with a lowercase fir
 
 Variables can be stored **local** to the script, or stored in the Squirrel *root* table using :: in front of the variable name to be access globally from any script.
 
-Each line [i]may[/i] end with a semi-colon as with most programming languages, but this [b]is not required[/b] unless you are combining multiple statements together on a single line.
+Each line *may* end with a semi-colon as with most programming languages, but this **is not required** unless you are combining multiple statements together on a single line.
 
 ### <a name="code-functions">Functions
 A function is a way to separate a block of code that performs a certain function. You might make a 'debug' function that prints some text:  
