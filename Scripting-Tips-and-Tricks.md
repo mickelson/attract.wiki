@@ -95,3 +95,29 @@ local flh = fe.layout.height
 local text = fe.add_text("[Title]", 0, 0, per(50, flw), per(1, flh))
 ```
 Either method allows you to set percentages of the screen, which can simplify locations (no more fixed pixel locations!) and help when making your layout work with multiple aspect ratios. Keep in mind though - percentages might be okay for multiple horizontal aspects, but it's going to look a lot different (potentially unusable) if your percentages are for horizontal aspects and it is used on a vertical aspect.
+
+#Debugging Layouts
+If you are debugging a script, you probably already run it in windowed mode to see print output - but sometimes it is nice to see values onscreen, in the layout. Here's a quick Debugger class you can use:
+
+```
+class Debugger
+{
+    obj = null
+    reload_key = "custom1"
+    constructor() {
+         obj = ::fe.add_text("", 0, fe.layout.height - 40, fe.layout.width, 30)
+         obj.set_rgb(200, 200, 0)
+         ::fe.add_signal_handler(this, "on_signal")
+    }
+    function msg(msg) {
+      obj.msg = msg
+    }
+    function on_signal(str) {
+        if ( str == reload_key ) ::fe.signal("reload")
+    }
+}
+
+local myText = fe.add_text("[Title]", 50, 50, 300, 30)
+local debugger = Debugger()
+debugger.msg("myText loc = x:" + myText.x + " y:" + myText.y + " w: " + myText.width + " h:" + myText.height)
+```
