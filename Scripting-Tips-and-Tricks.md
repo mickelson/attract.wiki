@@ -17,7 +17,9 @@ You can use single named values with an equals sign, but if you want to use numb
  local config = { "my variable": value }
 ```
 
-You can use this to make supporting multiple aspect ratios much easier!
+#Supporting Multiple Aspects
+The first step into supporting multiple aspects is to **stop hardcoding** your values! :) You can use the table settings to make supporting multiple aspect ratios super easy! Here's a quick example:
+
 ```
    local aspect = "4x3"  //make this a config option!
    local config = {
@@ -27,6 +29,19 @@ You can use this to make supporting multiple aspect ratios much easier!
    }
    local text1 = fe.add_text(config[aspect].text1.msg, config[aspect].text1.x, config[aspect].text1.y, config[aspect].text1.width, config[aspect].text1.height)
 ```
+
+It may even be easier for you to reverse the table to be config.object[aspect] like so:
+```
+   local settings = {
+      text1 = {
+         "4x3": { x = 0, y = 0, width = flw, height = flh * 0.01 },
+         "16x9": { x = 0, y = 0, width = flw, height = flh * 0.02 }
+      }
+   }
+   //now you can access values like this
+   local text1 = fe.add_text("[Title]", settings.text1[aspect].x, settings.text1[aspect].y, settings.text1[aspect].width, settings.text1[aspect].height)
+```
+This way, all your properties for each object and all aspects are all together, at the top of the layout.
 
 #setProps function
 To make setting multiple props on objects even easier, use this setProps function:
