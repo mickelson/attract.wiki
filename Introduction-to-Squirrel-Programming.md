@@ -404,7 +404,7 @@ Read more about transition callbacks [here](https://github.com/mickelson/attract
 ###Ticks Callback
 The ticks callback runs constantly while your layout is running. This function will allow you to continually update something in your layout, or at least continually [i]check[/i] if something needs to be updated.
 
-[code]
+```
 local txt_time = fe.add_text("", 0, 0, fe.layout.width, 20)
 function on_tick( tick_time )
 {
@@ -414,7 +414,7 @@ function on_tick( tick_time )
 }
 //now hook your function as a ticks callback
 fe.add_ticks_callback(this, "on_tick")
-[/code]
+```
 
 There is no return here... your tick function is called as often as possible, as to not affect the rest of Attract Modes operation. Since the ticks callback is constantly running, you want to avoid doing too much heavy lifting here, as it can dramatically slow down your layout.
 
@@ -423,7 +423,7 @@ Read more about ticks callbacks [here](https://github.com/mickelson/attract/blob
 ###Signal Handler
 Signal handlers allow you to catch when a [i]signal[/i] is received by Attract Mode. A signal could be an application key such as back, up, down, left and select - or various other events that occur, such as when a menu is shown. The str variable passed to your function is the signal that was received:
 
-[code]
+```
 function on_signal(str) {
    if ( str == "custom1" ) {
       //do something when the custom1 button is pressed
@@ -432,7 +432,7 @@ function on_signal(str) {
 }
 //now hook our signal handler
 fe.add_signal_handler(this, "on_signal")
-[/code]
+```
 
 Just like the transition callback, you need to specify a return value. Return false if your actions do not require any further processing. Return true to [i]continually run your function[/i] until no more processing is needed, then return false. Again, make sure your code does not cause an endless loop here, as it will crash the frontend.
 
@@ -444,10 +444,10 @@ A complete list of sigals that can be received is [here](https://github.com/mick
 ###Sending Signals
 You can also send signals to Attract Mode to [i]trigger[/i] an action. At anytime in your code, you can do this with the fe.signal call:
 
-[code]
+```
    //send a signal to select a random game
    fe.signal("random_game")
-[/code]
+```
 
 Read more about sending signals and see a list of available signals [here](https://github.com/mickelson/attract/blob/master/Layouts.md#signal)
 
