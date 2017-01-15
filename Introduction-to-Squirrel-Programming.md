@@ -380,7 +380,7 @@ Transitions occur when the layout transitions to a new state in the layout. This
 
 This is handy if you need to show/hide objects ( set an objects alpha to 0 or 255 ) or retrieve updated game information to update your objects ( such as updating a text objects msg property) based on what is selected or just when the user switches to a new game or list.
 
-[code]
+```
 function transition( ttype, var, transition_time )
 {
    if ( ttype == Transition.StartLayout ) {
@@ -395,7 +395,7 @@ function transition( ttype, var, transition_time )
 
 //now hook your function as a transition callback
 fe.add_transition_callback(this, "on_transition")
-[/code]
+```
 
 Notice that we have to return true or false here.. return false if your changes are immediate and no further action is required. Return true for the transition function to [i]keep being called[/i] until no further action is required. When that is done, the transition_time will be updated for each call. Be careful that you don't create an endless loop here, as it will crash the application.
 
