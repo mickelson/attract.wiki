@@ -1,4 +1,16 @@
-#About Squirrel
+#Table of Contents
+* [About Squirrel](#about-squirrel)
+* [Squirrel Syntax](#squirrel-syntax)
+* [Squirrel Variables](#code-variables)
+* [Squirrel Functions](#code-functions)
+* [Squirrel Comments](#code-comments)
+* [Squirrel Tables](#squirrel-tables)
+* [Frontend Binding](#squirrel-binding)
+* [Creating Layouts](#creating-layouts) [ [Text](#creating-text) - [Artwork](#creating-artwork) - [Image](#creating-image) - [Listbox](#creating-listbox) ]
+* [Layout Config](#layout-config)
+* [Callbacks](#callbacks)
+
+# <a name="about-squirrel"></a>Getting familiar with Squirrel
 [Squirrel](http://www.squirrel-lang.org/) is the scripting language built into Attract-Mode which allows users to extend the functionality of the frontend.
 
 You can view some of the scripts used in the following folders on your Attract-Mode installation:
@@ -9,14 +21,14 @@ layouts/
 ```
 Some are contained in folders, but each of them use text files with the .nut extension which uses the Squirrel language format.
 
-#Getting Started
 It's helpful to have some basic programming understanding, but isn't required. Since Squirrel is a programming language it has its own syntax in regards to variables, functions, objects and classes. We'll try to keep things simple here, but you can learn more about Squirrel at these links:
 
 [Squirrel 3.0 Reference Manual](http://www.squirrel-lang.org/doc/squirrel3.html)  
-[Squirrel 3.0 Standard Library Manual](http://www.squirrel-lang.org/doc/sqstdlib3.html)
+[Squirrel 3.0 Standard Library Manual](http://www.squirrel-lang.org/doc/sqstdlib3.html)  
+[ElecticImp Documentation](https://electricimp.com/docs/squirrel/)
 
-##Squirrel Syntax
-###Variables
+## <a name="squirrel-syntax">Squirrel Syntax
+### <a name="code-variables">Variables
 A variable is a way to store a value or a reference to something in your script.
 ```
     local myInteger = 100;
@@ -30,23 +42,7 @@ Variables can be stored **local** to the script, or stored in the Squirrel *root
 
 Note that each variable line ends with a semi-colon as with most programming languages.  
 
-###Comments
-Code without comments is bad, mmkkaay? When you write a program, or script - you want to make sure you describe what you are doing. All programming languages provide a way to add comments to your code. For squirrel, there is a single line comment and multi-line comment:
-```
-//this is a single line comment
-```
-Just put double forward slash in front of your comment for a single line comment. This can even be after your semi-colon. As soon as Squirrel see the // it ignores the rest of the line as a comment.
-```
-/*
-This is a multiple line comment.
-We can go into more detail with this.
-*/
-```
-Multi-line comments are started with /* and continue multiple lines until it reaches */ which ends your comment.  
-
-If you want to learn to code, or just make life easier when creating your layout - *get in the habit of commenting*! It helps in case you forget something, and even more if someone else is trying to figure out what you did!
-
-###Functions
+### <a name="code-functions">Functions
 A function is a way to separate a block of code that performs a certain function. You might make a 'debug' function that prints some text:  
 ```
 function debug( text )
@@ -63,7 +59,7 @@ A function can be on a single line, but is sometimes better to span across multi
 
 Squirrel provides many useful built-in functions, for example the print( str ) function used above.
 
-###Tables
+### <a name="squirrel-tables">Tables
 To store multiple values within a single variable, you can use what Squirrel calls a *table*.
 ```
 local myTable = {
@@ -75,7 +71,23 @@ A table begins with the opening curly brace and ends with the closing curly brac
 
 A table can be on a single line, but is sometimes better to span across multiple lines for readability. A table  does not have to have the semi-colon at the end of it.
 
-##Frontend Binding
+### <a name="code-comments">Comments
+Code without comments is bad, mmkkaay? When you write a program, or script - you want to make sure you describe what you are doing. All programming languages provide a way to add comments to your code. For squirrel, there is a single line comment and multi-line comment:
+```
+//this is a single line comment
+```
+Just put double forward slash in front of your comment for a single line comment. This can even be after your semi-colon. As soon as Squirrel see the // it ignores the rest of the line as a comment.
+```
+/*
+This is a multiple line comment.
+We can go into more detail with this.
+*/
+```
+Multi-line comments are started with /* and continue multiple lines until it reaches */ which ends your comment.  
+
+If you want to learn to code, or just make life easier when creating your layout - *get in the habit of commenting*! It helps in case you forget something, and even more if someone else is trying to figure out what you did!
+
+## <a name="squirrel-binding">Frontend (fe) Binding
 To interact with Attract-Mode from a Squirrel script, an **fe** *table* is made accessible to you in any .nut file you create. A table contains variables and functions that will be useful to you. For example, if you want to know the directory your script or layout is running from:
 ```
 print( fe.script_dir + "\n" );
@@ -85,7 +97,7 @@ A full list of the functions and variables that can be found using **fe** can be
 
 We will use the *fe* table as we go on, so you can reference that if you want to know more about a certain variable or function we use.
 
-#Layouts
+# <a name="creating-layouts">Creating Layouts
 Now that we understand a bit about Squirrel, we can start creating layouts. In a nutshell, a layout controls what objects are displayed on the screen and where, but they can do much more.
 
 ##First Steps
@@ -115,7 +127,7 @@ fe.add_image( img, x, y, w, h );
 ```
 We'll walk through adding each of these to your layout one by one.
 
-##Text
+## <a name="creating-text">Text
 We'll start by adding a single text object that contains the game title. Add the following line to your layout.nut file:
 ```
 local title = fe.add_text( "[Title]", 0, 10, fe.layout.width, 35 );
@@ -143,7 +155,7 @@ A full list of what you can alter with a Text object can be found [here](https:/
 
 That's it! You made your first layout. Just a text with the title isn't very fancy. Let's spruce it up.
 
-##Artwork
+## <a name="creating-artwork">Artwork
 Attract-Mode makes displaying artwork easy by having the user specify their artwork folders. By default for Mame: the flyer, marquee, snap and wheel folders are supplied asking the user to tell it where the artwork for each is. More can be added, though!
 
 Let's add the snap artwork to our layout. Add the following to your layout.nut:
@@ -164,7 +176,7 @@ Save your layout.nut and open Attract-Mode again. You should now see your snap o
 
 A full list of what you can alter with the Artwork object can be found [here](https://github.com/mickelson/attract/blob/master/Layouts.md#Artwork).  
 
-##Listbox
+## <a name="creating-listbox">Listbox
 A Listbox creates a simple list of games that can be navigated in our layout. . Add the following lines to your layout.nut:  
 ```
 local list = fe.add_listbox( 9, 75, 311, 385 );
@@ -189,7 +201,7 @@ list.charsize = 16;
 
 A full list of what you can alter with the ListBox object can be found [here](https://github.com/mickelson/attract/blob/master/Layouts.md#ListBox).  
 
-##Image
+## <a name="creating-image">Image
 Artwork images are automatically found from the path provided by the user - but you can add any image to your layout.
 
 We'll add a background image to the layout. BUT - we have to be careful. Objects in Attract-Mode are drawn in the order that you add them in your layout. This means if we add a background image AFTER our other objects, it will be drawn ON TOP. Since we don't want that - at least for now :) - we will add this line ABOVE all the other objects. Add these lines *above* your title object in your layout.nut:
@@ -257,7 +269,7 @@ TODO:
 * for/foreach
 * switch/case
 
-##Config
+## <a name="layout-config">Config
 Layouts can have configuration options that the user can change under 'Layout Options' when using your layout. These can be added in your layout.nut in a special format:
 
 ```
@@ -372,7 +384,7 @@ That's it! We made a pretty neat Layout Option. You can make other options that 
 
 ##Orientation
 
-##Callbacks and Signals
+## <a name="callbacks">Callbacks and Signals
 Attract Mode also provides the ability to hook your own functions into events that occur, aka callbacks. This means when certain events happen, you can specify a function that will run, allowing you to act on those events - making your layouts more dynamic.
 
 ###Transition Callback
