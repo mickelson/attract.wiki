@@ -51,7 +51,7 @@ To make setting multiple props on objects even easier, use this setProps functio
     foreach( key, val in props )
         try {
             target[key] = val
-        } catch(e) { "error setting property: " + key }
+        } catch(e) { ::print("setProps: error setting property: " + key + "\n") }
 }
 ```
 This function will attempt to set all properties in a given table on an object, so you can do this:
