@@ -6,9 +6,10 @@
 * [Squirrel Comments](#code-comments)
 * [Squirrel Tables](#squirrel-tables)
 * [Frontend Binding](#squirrel-binding)
-* [Creating Layouts](#creating-layouts) [ [Text](#creating-text) - [Artwork](#creating-artwork) - [Image](#creating-image) - [Listbox](#creating-listbox) ]
+* [Creating Layouts](#creating-layouts) [ Adding [Text](#creating-text) - [Artwork](#creating-artwork) - [Image](#creating-image) - [Listbox](#creating-listbox) ]
 * [Layout Config](#layout-config)
 * [Callbacks](#callbacks)
+* [Advanced Squirrel](#advanced-squirrel) [ [Classes](#advanced-squirrel-classes) ]
 
 # <a name="about-squirrel"></a>Getting familiar with Squirrel
 [Squirrel](http://www.squirrel-lang.org/) is the scripting language built into Attract-Mode which allows users to extend the functionality of the frontend.
@@ -388,7 +389,7 @@ That's it! We made a pretty neat Layout Option. You can make other options that 
 Attract Mode also provides the ability to hook your own functions into events that occur, aka callbacks. This means when certain events happen, you can specify a function that will run, allowing you to act on those events - making your layouts more dynamic.
 
 ###Transition Callback
-Transitions occur when the layout transitions to a new state in the layout. This may be when the user moves up or down the game list, switches to a new list, along with a few other events. [i]ttype[/i] here is the event, or transition, that is occurring.
+Transitions occur when the layout transitions to a new state in the layout. This may be when the user moves up or down the game list, switches to a new list, along with a few other events. *ttype* here is the event, or transition, that is occurring.
 
 This is handy if you need to show/hide objects ( set an objects alpha to 0 or 255 ) or retrieve updated game information to update your objects ( such as updating a text objects msg property) based on what is selected or just when the user switches to a new game or list.
 
@@ -400,7 +401,7 @@ function transition( ttype, var, transition_time )
    }
    if ( ttype == Transition.FromOldSelection ) {
       //do something when moving to a new game
-      //here, the var variable is the index offset of the game we are moving [i]from[/i]
+      //here, the var variable is the index offset of the game we are moving *from*
    }
    return false
 }
@@ -409,12 +410,12 @@ function transition( ttype, var, transition_time )
 fe.add_transition_callback(this, "on_transition")
 ```
 
-Notice that we have to return true or false here.. return false if your changes are immediate and no further action is required. Return true for the transition function to [i]keep being called[/i] until no further action is required. When that is done, the transition_time will be updated for each call. Be careful that you don't create an endless loop here, as it will crash the application.
+Notice that we have to return true or false here.. return false if your changes are immediate and no further action is required. Return true for the transition function to *keep being called* until no further action is required. When that is done, the transition_time will be updated for each call. Be careful that you don't create an endless loop here, as it will crash the application.
 
 Read more about transition callbacks [here](https://github.com/mickelson/attract/blob/master/Layouts.md#add_transition_callback)
 
 ###Ticks Callback
-The ticks callback runs constantly while your layout is running. This function will allow you to continually update something in your layout, or at least continually [i]check[/i] if something needs to be updated.
+The ticks callback runs constantly while your layout is running. This function will allow you to continually update something in your layout, or at least continually *check* if something needs to be updated.
 
 ```
 local txt_time = fe.add_text("", 0, 0, fe.layout.width, 20)
@@ -433,7 +434,7 @@ There is no return here... your tick function is called as often as possible, as
 Read more about ticks callbacks [here](https://github.com/mickelson/attract/blob/master/Layouts.md#add_ticks_callback)
 
 ###Signal Handler
-Signal handlers allow you to catch when a [i]signal[/i] is received by Attract Mode. A signal could be an application key such as back, up, down, left and select - or various other events that occur, such as when a menu is shown. The str variable passed to your function is the signal that was received:
+Signal handlers allow you to catch when a *signal* is received by Attract Mode. A signal could be an application key such as back, up, down, left and select - or various other events that occur, such as when a menu is shown. The str variable passed to your function is the signal that was received:
 
 ```
 function on_signal(str) {
@@ -446,7 +447,7 @@ function on_signal(str) {
 fe.add_signal_handler(this, "on_signal")
 ```
 
-Just like the transition callback, you need to specify a return value. Return false if your actions do not require any further processing. Return true to [i]continually run your function[/i] until no more processing is needed, then return false. Again, make sure your code does not cause an endless loop here, as it will crash the frontend.
+Just like the transition callback, you need to specify a return value. Return false if your actions do not require any further processing. Return true to *continually run your function* until no more processing is needed, then return false. Again, make sure your code does not cause an endless loop here, as it will crash the frontend.
 
 Signal handlers can also be [removed](https://github.com/mickelson/attract/blob/master/Layouts.md#remove_signal_handler) when they are no longer needed, to preserve resources.
 
@@ -454,7 +455,7 @@ Read more about signal handlers [here](https://github.com/mickelson/attract/blob
 A complete list of sigals that can be received is [here](https://github.com/mickelson/attract/blob/master/Layouts.md#signal)
 
 ###Sending Signals
-You can also send signals to Attract Mode to [i]trigger[/i] an action. At anytime in your code, you can do this with the fe.signal call:
+You can also send signals to Attract Mode to *trigger* an action. At anytime in your code, you can do this with the fe.signal call:
 
 ```
    //send a signal to select a random game
@@ -463,13 +464,49 @@ You can also send signals to Attract Mode to [i]trigger[/i] an action. At anytim
 
 Read more about sending signals and see a list of available signals [here](https://github.com/mickelson/attract/blob/master/Layouts.md#signal)
 
+## <a name="advanced-squirrel"></a>Advanced Squirrel
+
+### <a name="advanced-squirrel-classes"></a>Classes
+Like other object oriented languages, Squirrel supports using classes to create object instances. In Attract Mode, you can use classes to create your own custom objects. Ideally, you'll give these objects their own surface, giving you control of where the object is positioned.
+
+Here is an example class that will create both an artwork object and a text object on its own surface:
+```
+class ArtAndText {
+    surface = null  //the surface we create that will hold our objects
+    art_obj = null  //an art object we will add to the surface
+    text_obj = null //a text object we will add to the surface
+    constructor( x, y, width, height, parent = ::fe ) {
+        //create the surface - parent could be another surface - if the parent isn't given, it creates its own surface using fe.add_surface
+        surface = ( parent == ::fe ) ? parent.add_surface(::fe.layout.width, ::fe.layout.height) : parent.add_surface(parent.width, parent.height)
+        create( x, y, width, height)
+    }
+    
+    function create( x, y, width, height) {
+        //create the art and text objects
+        art_obj = surface.add_artwork("snap", 0, 0, surface.width, surface.height)
+        text_obj = surface.add_text("[Title]", 0, 0, surface.width, 50)
+        //set the surface position
+        set_pos( x, y, width, height)
+    }
+    
+    function set_pos(x, y, width, height) {
+        surface.x = x
+        surface.y = y
+        surface.width = width
+        surface.height = height
+    }
+}
+```
+This new class can now be *instantiated* as a new object in your layout:
+```
+local myObject = ArtAndText(50, 50, 320, 240)
+```
+Here we only provided a function to set the position of the surface, but you could add additional functions to the class to make it more customizable for the user.
+
 ## Modules and External Scripts
 TODO:  
 * fe.load_module()
 * fe.do_nut()
-
-##Advanced Squirrel (Part 2)
-class
 
 #Plugins
 *Coming Soon*
