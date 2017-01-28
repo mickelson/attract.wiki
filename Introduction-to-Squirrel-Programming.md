@@ -10,6 +10,7 @@
 * [Layout Config](#layout-config)
 * [Callbacks](#callbacks)
 * [Advanced Squirrel](#advanced-squirrel) [ [Classes](#advanced-squirrel-classes) ]
+* [Scripts](#scripts), [Modules](#scripts-modules) and [Plugins](#scripts-plugins)
 
 # <a name="about-squirrel"></a>Getting familiar with Squirrel
 [Squirrel](http://www.squirrel-lang.org/) is the scripting language built into Attract-Mode which allows users to extend the functionality of the frontend.
@@ -503,13 +504,74 @@ local myObject = ArtAndText(50, 50, 320, 240)
 ```
 Here we only provided a function to set the position of the surface, but you could add additional functions to the class to make it more customizable for the user.
 
-## Modules and External Scripts
-TODO:  
-* fe.load_module()
-* fe.do_nut()
+# External Scripts, Modules and Plugins
 
-#Plugins
-*Coming Soon*
+## <a name="scripts"></a>External Scripts
+Attract Mode scripts can include other scripts code in their own by using the do_nut function:
+```
+fe.do_nut("my-script.nut")
+```
+By default, Attract Mode looks for the script in the fe.script_dir (your current layout folder).
+External scripts can be useful for a more organized layout, keeping related code in its own file but still being accessible from your main layout file.
 
-#Modules
-*Coming Soon*
+## <a name="scripts-modules"></a>Modules
+Attract Mode allows developers to create reusable modules, which are just external scripts that are available globally to all layouts. These modules are located in the modules/ folder in the Attract Mode directory.
+
+### Using Modules
+Layout developers can use existing modules in their own layout using the load_module function.
+
+Here is an example using the pan-and-scan module:
+```
+fe.load_module("pan-and-scan")
+
+local my_art = PanAndScanArt("flyer", 0, 0, 640,480)
+my_art.set_fit_or_fill("fill")
+my_art.set_anchor(::Anchor.Center)
+my_art.set_zoom(4.5, 0.00008)
+my_art.set_animate(::AnimateType.Bounce, 0.07, 0.07)
+my_art.set_randomize_on_transition(true)
+my_art.set_start_scale(1.15)
+```
+You can now use any additional functionality that the module provides. If you are unsure how to use the module, open the module .nut file, or look for additional documentation on how to use it.
+
+Some modules may make use of *other* modules, so you need to may need to make sure that those are accessible as well.
+
+### Developing Modules
+To create a module, you can add a named .nut file in the modules/ folder. However, it is recommended to create a folder especially if more than just the module .nut file is needed. If you create a folder, the main module file in the folder should be named module.nut.
+
+Ideal use cases for modules are:
+* Classes that can expand the functionality of AttractMode, such as custom objects
+* Global "helper" functions or tables
+
+Be sure to provide some documentation or commented code in your module so that users know how to implement it.
+
+Certain modules are bundled with AttractMode. Keep this in mind before modifying modules - you should typically not modify module code unless you are the developer or you plan to contribute to that modules development.
+
+If you do develop a module, consider doing a request to have it added to the Attract Mode repository.
+
+If you are creating layouts that make use of a custom module and it is not bundled with Attract Mode, you will need to bundle it with your layout and inform users of this when distributing it to them.
+
+Try to ensure that your module won't create conflicts with other modules. If you store global functions or variables, they may overlap if layouts make use of other modules that try to use similarly named functions or variables.
+
+## <a name="scripts-plugins"></a>Plugins
+Similarly to modules, Attract Mode allows developers to create plugins which enhance Attract Mode functionality.
+
+### Using Plugins
+Functional plugins are already listed in the AttractMode menu. Press your *configure* key and go to the Plugins options in the menu. Select the plugin you are interested in using and press enter. Each plugins can be enabled or disabled individually, and may contain config options that you can adjust.
+
+### Developing Plugins
+Plugins are similar to modules, but will contain a class that is registered with AttractMode as a plugin, and an optional UserConfig:
+```
+class UserConfig </ help="A plugin to play background audio" /> {
+	</ label="Next Track",
+		help="Button to press to jump to the next audio track",
+		is_input=true,
+		order=1 />
+	skip_button="";
+}
+class AudioMode {
+//plugin code
+...
+}
+fe.plugin["AudioMode"] <- AudioMode()
+```
