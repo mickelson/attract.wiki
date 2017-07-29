@@ -23,11 +23,12 @@ sudo ldconfig
 ````
 
 *  Install (or download and build) FFmpeg
-   - **Method 1 (easiest): use provided packages (software video decoding only)**
+
+**Method 1 (easiest): use provided packages (software video decoding only)**
 ````
 sudo apt-get install libavutil-dev libavcodec-dev libavformat-dev libavfilter-dev libswscale-dev libavresample-dev 
 ````
-   - **Method 2: build FFmpeg with mmal support (hardware accelerated video decoding)**
+**Method 2: build FFmpeg with mmal support (hardware accelerated video decoding)**
 ````
 cd ~/develop
 git clone --depth 1 git://source.ffmpeg.org/ffmpeg.git
