@@ -16,7 +16,7 @@
 ***
 * [Concept Layout](http://forum.attractmode.org/index.php?topic=617.0) - A simple layout concept (16:9) inspired by Dom DXecutioner's XBMC Origins theme
 
-![Concept Layout](http://forum.attractmode.org/index.php?action=dlattach;topic=617.0;attach=869;image)
+![Concept Layout](https://preview.ibb.co/mabrek/concept.jpg)
 
 ***
 * [Cools](https://github.com/mickelson/attract-extra/tree/master/layouts/cools) - cools' layout: "the joe blade edition"
@@ -26,38 +26,39 @@
 ***
 * [daphne theme](http://forum.attractmode.org/index.php?topic=1262.msg9102#msg9102) - Very simple daphne theme based off of a Hyperspin theme.
 
-![daphne theme](http://forum.attractmode.org/index.php?action=dlattach;topic=481.0;attach=1590;image)
+![daphne theme](https://image.ibb.co/n8yhkQ/daphne.png)
 
 ***
 * [Desktop Handheld theme](http://forum.attractmode.org/index.php?topic=1261.0) - This is a group of themes for handhelds living in their natural environment: the top of a desk. 
 
-![Desktop Handheld theme](http://forum.attractmode.org/index.php?action=dlattach;topic=481.0;attach=1587;image)
+![Desktop Handheld theme](https://image.ibb.co/h05TQQ/gb.png)
 
 ***
 * [ES - Inspired](http://forum.attractmode.org/index.php?topic=470.0) - Emulation Station Inspired Theme
 
-![ES - Inspired](http://forum.attractmode.org/index.php?action=dlattach;topic=481.0;attach=593;image)
+![ES - Inspired](https://preview.ibb.co/hCuoQQ/emulation_station.png)
 
 ***
 * [Finalburn](http://forum.attractmode.org/index.php?topic=483.0) - based on Finalburn Legends for XBox classic
 
-![Finalburn](http://forum.attractmode.org/index.php?action=dlattach;topic=481.0;attach=591;image)
+![Finalburn](https://image.ibb.co/hfGeX5/Finalburn_layout.jpg)
 
 ***
 * [Flavors Layout](https://github.com/keilmillerjr/flavors-layout) - A simple layout concept (16:9) inspired by Dom DXecutioner's XBMC Origins theme
 
-![Flavors Layout](http://forum.attractmode.org/index.php?action=dlattach;topic=481.0;attach=1700;image)
-![Flavors Layout](http://forum.attractmode.org/index.php?action=dlattach;topic=481.0;attach=1701;image)
+![Flavors Layout](https://github.com/keilmillerjr/flavors-layout/raw/master/layout.png)
+![Flavors Layout](https://github.com/keilmillerjr/flavors-layout/raw/master/layout2.png)
 
 ***
 * [Game Station] (http://forum.attractmode.org/index.php?topic=505.0) Game Station Theme Optimized for wide screen
 
-![Game Station](http://forum.attractmode.org/index.php?action=dlattach;topic=481.0;attach=727;image)
+![Game Station](https://image.ibb.co/dUuBek/gamestation1.jpg)
+![Game Station](https://image.ibb.co/gAyezk/gamestation2.jpg)
 
 ***
 * [Grid Game Station] (http://forum.attractmode.org/index.php?topic=898.0)
 
-![Grid Game Station](http://forum.attractmode.org/index.php?action=dlattach;topic=898.0;attach=1315;image)
+![Grid Game Station](https://image.ibb.co/mwDZX5/GameGrid.jpg)
 
 ***
 * [Machines](https://github.com/mickelson/attract-extra/tree/master/layouts/machines) - adapted from the "Machines" 3D Arcade skin by PucPuc.  Complete with blinking lights.
@@ -67,12 +68,12 @@
 ***
 * [Maelstrom layout](http://forum.attractmode.org/index.php?topic=681.0) - New theme Maelstrom 1.2 only works 16:9
 
-![Maelstrom layout](http://forum.attractmode.org/index.php?action=dlattach;topic=481.0;attach=979;image)
+![Maelstrom layout](https://image.ibb.co/k2Emek/maelstrom.png)
 
 ***
 * [mvscomplete](http://forum.attractmode.org/index.php?topic=692.msg4903#msg4903) - mvscomplete is designed as a better option than a 161-in-1 multicart for the neo geo mvs. It works well at vga (640x480) and higher 4:3 aspect resolutions.
 
-![mvscomplete](http://forum.attractmode.org/index.php?action=dlattach;topic=481.0;attach=1975;image)
+![mvscomplete](https://image.ibb.co/cCKKzk/MVS.png)
 
 ***
 * [Nesica X Live] (http://forum.attractmode.org/index.php?topic=870.0)
@@ -83,8 +84,8 @@
 * [Ol'Room 16:9] (http://forum.attractmode.org/index.php?topic=926.0) This theme tries to simulate a Vintage Room from 80's ~ 90's Designed to run on a HDTV 1080p in mind. (16:9 aspect ratio, better with 1920x1080 resolution)
 * [Ol'Room 4:3] (http://forum.attractmode.org/index.php?topic=1260.0) 4x3 Theme based off OlRoom theme
 
-![Ol'Room 16:9](http://forum.attractmode.org/index.php?action=dlattach;topic=481.0;attach=1371;image)
-![Ol'Room 4:3](http://forum.attractmode.org/index.php?action=dlattach;topic=481.0;attach=1578;image)
+![Ol'Room 16:9](https://image.ibb.co/hRJjX5/OlRoom.jpg)
+![Ol'Room 4:3](https://image.ibb.co/bAk9zk/Olroom243.png)
 
 ***
 * [Nevato] (http://forum.attractmode.org/index.php?topic=370.0)
@@ -104,7 +105,8 @@
 ***
 * [Robospin](http://forum.attractmode.org/index.php?topic=481.0) - Robospin Layout 
 
-![Robospin](http://forum.attractmode.org/index.php?action=dlattach;topic=481.0;attach=768;image)
+![Robospin](https://image.ibb.co/cLuxkQ/robothumb.png)
+![Robospin](https://image.ibb.co/fRrMC5/robospin_new.png)
 
 ***
 * [Simple Arcade (.tgz)](http://clafou34.pagesperso-orange.fr/simple_arcade.tgz) - clafou34's simple arcade layout.
@@ -114,7 +116,7 @@
 ***
 * [Simulacra](http://forum.attractmode.org/index.php?topic=780.0) - A remake of Emulation Station theme
 
-![Simulacra](http://forum.attractmode.org/index.php?action=dlattach;topic=481.0;attach=1091;image)
+![Simulacra](https://preview.ibb.co/jQbMC5/simulacra.png)
 
 ***
 * [Swapper](https://github.com/mickelson/attract-extra/tree/master/layouts/swapper) - Luke's swapper layout (no preview image)
@@ -127,7 +129,7 @@
 ***
 * [uni_cade](https://app.box.com/s/1ddmohgmjgg9kzegwfxhfuksp74ezt10) - old universal theme that I revamped with animated stars, random color frame and text. Game info in concentrated viewing area, easier on the eyes.
 
-![uni_cade](http://forum.attractmode.org/index.php?action=dlattach;topic=481.0;attach=786;image)
+![uni_cade](https://image.ibb.co/kyn6ek/unicade.png)
 
 ***
 * [Warp](https://github.com/mickelson/attract-extra/tree/master/layouts/warp) - Starfield simulation.  Hook up an   analog joystick to steer!  For best results use this with the wireframe artworks posted by Le Chuck at the [BYOAC forum](http://forum.arcadecontrols.com/index.php/topic,137291.msg1420703.html#msg1420703)
@@ -137,7 +139,7 @@
 ***
 * [Xtras Layout](http://forum.attractmode.org/index.php?topic=482.0) - "xtras" theme based on Gilou9999's skins for Madmab edition emulators on Xbox Classic
 
-![Xtras Layout](http://forum.attractmode.org/index.php?action=dlattach;topic=481.0;attach=589;image)
+![Xtras Layout](https://image.ibb.co/hMmGek/Xtras_layout.jpg)
 
 ***
 Broken Links (Please update or remove)
