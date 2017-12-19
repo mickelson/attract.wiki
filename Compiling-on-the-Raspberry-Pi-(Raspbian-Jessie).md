@@ -9,7 +9,7 @@ mkdir develop
 
 *  Install "sfml-pi" and Attract-Mode dependencies
 ````
-sudo apt-get install cmake libflac-dev libogg-dev libvorbis-dev libopenal-dev libjpeg62-turbo-dev libfreetype6-dev  libudev-dev libfontconfig1-dev 
+sudo apt-get install cmake libflac-dev libogg-dev libvorbis-dev libopenal-dev libfreetype6-dev libudev-dev libjpeg-dev libudev-dev libfontconfig1-dev
 ````
 
 *  Download and build sfml-pi
@@ -17,7 +17,7 @@ sudo apt-get install cmake libflac-dev libogg-dev libvorbis-dev libopenal-dev li
 cd ~/develop
 git clone --depth 1 https://github.com/mickelson/sfml-pi sfml-pi
 mkdir sfml-pi/build;cd sfml-pi/build
-cmake .. -DSFML_RPI=1 -DEGL_INCLUDE_DIR=/opt/vc/include -DEGL_LIBRARY=/opt/vc/lib/libEGL.so -DGLES_INCLUDE_DIR=/opt/vc/include -DGLES_LIBRARY=/opt/vc/lib/libGLESv1_CM.so
+cmake .. -DSFML_RPI=1 -DEGL_INCLUDE_DIR=/opt/vc/include -DEGL_LIBRARY=/opt/vc/lib/libbrcmEGL.so -DGLES_INCLUDE_DIR=/opt/vc/include -DGLES_LIBRARY=/opt/vc/lib/libbrcmGLESv2.so
 sudo make install
 sudo ldconfig
 ````
@@ -34,7 +34,7 @@ cd ~/develop
 git clone --depth 1 git://source.ffmpeg.org/ffmpeg.git
 cd ffmpeg
 
-./configure --enable-mmal --disable-debug --enable-memalign-hack --enable-shared
+./configure --enable-mmal --disable-debug --enable-shared
 make
 sudo make install
 sudo ldconfig
@@ -46,7 +46,7 @@ cd ~/develop
 git clone --depth 1 https://github.com/mickelson/attract attract
 cd attract
 make USE_GLES=1
-sudo make install
+sudo make install USE_GLES=1
 ````
 
 If all those steps worked, then it should be ready to go!
