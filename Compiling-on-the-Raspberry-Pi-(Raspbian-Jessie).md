@@ -7,7 +7,7 @@ sudo apt-get update; sudo apt-get upgrade
 
 *  Create a build environment
 ````
-cd ~;mkdir develop
+cd ~; mkdir develop
 ````
 
 *  Install "sfml-pi" and Attract-Mode dependencies
