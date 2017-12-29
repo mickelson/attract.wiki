@@ -1,5 +1,8 @@
 Steps to install Attract-Mode on Raspbian Jessie:
 
+*  Update Jessie
+````
+sudo apt-get update; sudo apt-get upgrade
 
 *  Create a build environment
 ````
@@ -33,7 +36,6 @@ sudo apt-get install libavutil-dev libavcodec-dev libavformat-dev libavfilter-de
 cd ~/develop
 git clone --depth 1 git://source.ffmpeg.org/ffmpeg.git
 cd ffmpeg
-
 ./configure --enable-mmal --disable-debug --enable-shared
 make
 sudo make install
