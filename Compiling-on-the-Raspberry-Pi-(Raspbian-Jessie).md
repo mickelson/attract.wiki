@@ -1,4 +1,4 @@
-Steps to install Attract-Mode on Raspbian Jessie:
+# Steps to install Attract-Mode on Raspbian Jessie:
 
 *  Update Jessie
 ````
