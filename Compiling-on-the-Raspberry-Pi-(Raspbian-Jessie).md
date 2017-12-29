@@ -19,7 +19,7 @@ sudo apt-get install cmake libflac-dev libogg-dev libvorbis-dev libopenal-dev li
 ````
 cd ~/develop
 git clone --depth 1 https://github.com/mickelson/sfml-pi sfml-pi
-mkdir sfml-pi/build;cd sfml-pi/build
+mkdir sfml-pi/build; cd sfml-pi/build
 cmake .. -DSFML_RPI=1 -DEGL_INCLUDE_DIR=/opt/vc/include -DEGL_LIBRARY=/opt/vc/lib/libbrcmEGL.so -DGLES_INCLUDE_DIR=/opt/vc/include -DGLES_LIBRARY=/opt/vc/lib/libbrcmGLESv2.so
 sudo make install
 sudo ldconfig
@@ -49,6 +49,11 @@ git clone --depth 1 https://github.com/mickelson/attract attract
 cd attract
 make USE_GLES=1
 sudo make install USE_GLES=1
+````
+
+*  Delete build files
+````
+cd ~; rm -r -f ./develop
 ````
 
 If all those steps worked, then it should be ready to go!
