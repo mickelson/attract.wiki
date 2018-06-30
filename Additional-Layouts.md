@@ -147,8 +147,10 @@ Broken Links (Please update or remove)
 
 ***
 
-Advmenu -  Inspired Theme in Advance Menu frontend - Created by Balrog Silva - Video in Youtube Channel Manual do Fliperama - 1024x768 resolution
-(https://www.youtube.com/watch?v=WHLrILA30oM)
+Advmenu -  Inspired Theme in Advance Menu frontend - Created by Balrog Silva - Video in Youtube Channel Manual do Fliperama - 1024x768 resolution (https://www.youtube.com/watch?v=WHLrILA30oM)
 
+(http://i.prntscr.com/MPMrZY1qRf_v-zcM4SgWxA.jpeg)
+
+***
 
 ### Contributions welcome...
