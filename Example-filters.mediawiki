@@ -96,7 +96,7 @@ Requires CATVER.INI. A global filter for all filters in the same Display is pres
 	filter               "Most Played Games"
 		sort_by              PlayedCount
 		reverse_order        true
-		rule                 PlayedCount not_contains 0
+		rule                 PlayedCount not_equals 0
 	filter               "Breakout"
 		rule                 Category contains Ball & Paddle|Breakout
 	filter               Casino
