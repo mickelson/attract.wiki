@@ -15,5 +15,5 @@ Download and build Attract-Mode
 `make USE_GLES=1`  
 `sudo make install USE_GLES=1`
 
-Delete build files 
+Delete build files  
 `cd ~; rm -r -f ./develop`
