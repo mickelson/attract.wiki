@@ -1,5 +1,5 @@
 Update Buster  
-`apt-get update; sudo apt-get upgrade`  
+`sudo apt-get update; sudo apt-get upgrade`  
 `sudo reboot`
 
 Create a build environment  
