@@ -12,8 +12,8 @@ Download and build Attract-Mode
 `cd ~/develop`  
 `git clone --depth 1 https://github.com/mickelson/attract attract`  
 `cd attract`  
-`make USE_GLES=1 USE_XINERAMA=1 USE_LIBCURL=1`  
-`sudo make install USE_GLES=1 USE_XINERAMA=1 USE_LIBCURL=1`
+`make USE_XINERAMA=1 USE_LIBCURL=1`  
+`sudo make install USE_XINERAMA=1 USE_LIBCURL=1`
 
 Delete build files  
 `cd ~; rm -r -f ./develop`
