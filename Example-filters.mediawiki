@@ -65,6 +65,12 @@ list	Super Nintendo Entertainment System
 		rule                 Year not_contains ?
 </pre>
 
+Filter out all hacks and prototypes along with roms from specified regions.
+<pre>
+list	Nintendo Entertainment System
+		rule                 Title not_contains (\(Rus)|(\(Chi)
+</pre>
+
 ===No Clones===
 Filter out anything marked as a clone in MAME/MESS lists.
 <pre>
