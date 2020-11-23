@@ -5,9 +5,11 @@ Welcome to the Attract-Mode wiki!  This wiki is intended to be by users, for use
 * [[Additional Plug-Ins]]
 * [[Introduction to Squirrel Programming]]
 
-### HOWTOs:
+### How Tos:
 ##### Filters:
 * [[Example filters]]
+##### Setting up various emulators, etc:
+* [[Multi disk games and subfolder configurations]]
 
 ##### Layouts:
 * [[Layouts - Advanced Lists]]
