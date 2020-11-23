@@ -1,0 +1,1 @@
+These should be short instructions on how to configure files, etc so as to make things run smoothly. Usually taken from forums, this is culled information without all the extra chatter. 
