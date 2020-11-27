@@ -22,16 +22,21 @@ you will need one m3u for each game in the same folder. switching roms is done i
 
 One other thing that works for multiple rom types (in folders) under one wheel is to set up multiple emulators and then use "generate rom list" to combine them into one for a display. Both ways take some setting up.
 
-also, a tip to note here is that [romfilename] and [rompath] add an extra / to the end which can mess up any  build. most of the time the /\ effective command line cancels itself out, but some emu's apparently don't like that. Use a relative path like: 
+a tip to note here is that [romfilename] and [rompath] add an extra / to the end which can mess up any  build. most of the time the /\ effective command line cancels itself out, but some emu's apparently don't like that. Use a relative path like: 
 args                 -m "..\roms\snes\[name]\[name].m3u"
-First off, depending on core, if the game consists of just 1 bin and 1 cue file, Retroarch may be able to load the bin file alone and you can just delete the cue without problems. Getting rid of all your unneeded cue files will minimize how many M3Us you have to make, so it's a good idea to check if the core you plan to use will comply. Otherwise f your desired core requires cue files for single-track inages, then treat these games as a "multi-file" as described below.
 
-Next, identify all games which consist of multiple files of any kind, and stuff them in a new subfolder. For the purposes of this tutorial, let's call the folder "multifiles", so for i.e. a folder of PS1 games, the path would be something like "Retroarch/roms/PS1/multifiles". So in your base PS1 file, you have all your single-file games, plus all the M3U files you're about to create. The multifile folder will contain anything that's not a standalone file.
+More instructions: 
+First off, depending on core, if the game consists of just 1 bin and 1 cue file, Retroarch may be able to load the bin file alone and you can just delete the cue without problems. Getting rid of all your unneeded cue files will minimize how many M3Us you have to make, so it's a good idea to check if the core you plan to use will comply. Otherwise f your desired core requires cue files for single-track images, then treat these games as a "multi-file" as described below.
 
-Now for every game in your multifile directory, create a text file in the directory with your standalone files and rename it to .M3U. In each M3U, you will have a relative path to the game's cue file(s). For a single disc game, your entire M3U file will just be a single line that says "/multifiles/mygame.cue", unless it's a folder with split files, in which it would look like "/multifiles/mygame/mygame.cue". If you play multidisc games, you probably already know you want your m3u to have a line for each disc, now it just needs the file path added like:
+Identify all games which consist of multiple files of any kind, and stuff them in a new sub-folder. For the purposes of this tutorial, let's call the folder "multifiles", so for i.e. a folder of PS1 games, the path would be something like "Retroarch/roms/PS1/multifiles". So in your base PS1 file, you have all your single-file games, plus all the M3U files you're about to create. The multifile folder will contain anything that's not a standalone file.
+
+For every game in your multifile directory, create a text file in the directory with your standalone files and rename it to .M3U. In each M3U, you will have a relative path to the game's cue file(s). For a single disc game, your entire M3U file will just be a single line that says "/multifiles/mygame.cue", unless it's a folder with split files, in which it would look like "/multifiles/mygame/mygame.cue". If you play multidisc games, you probably already know you want your m3u to have a line for each disc, now it just needs the file path added like:
 
 /multifiles/mygame-disc1.cue 
 /multifiles/mygame-disc2.cue 
 /multifiles/mygame-disc3.cue
+
+for this one use - args                 -m "[romfilename]"
+and maybe just use romext    .bin;.m3u
 
 
