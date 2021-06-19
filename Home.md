@@ -10,6 +10,7 @@ Welcome to the Attract-Mode wiki!  This wiki is intended to be by users, for use
 * [[Example filters]]
 ##### Setting up various emulators, etc:
 * [[Multi disk games and subfolder configurations]]
+* [[List of working emulator arguments]]
 
 ##### Layouts:
 * [[Layouts - Advanced Lists]]
