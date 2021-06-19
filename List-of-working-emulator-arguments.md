@@ -32,42 +32,42 @@ args                 -m "[romfilename]"
 rompath              H:\ARCADE\PS1\ePSXe 1925\isos
 romext               .zip;.bin;.img;.iso;.zip
 
-> AMIGA 500
+# AMIGA 500
 
 executable           C:\attract\EMU\amiga\System\FS-UAE\Windows\x86-64\fs-uae.exe
 args                 --floppy-drive-0="[romfilename]" --fullscreen --floppy-drive-0-sounds=0 --floppy-drive-speed=100 --floppy-drive-volume-empty=100  --base-dir="C:\attract\EMU\amiga\Configuration"
 rompath              C:\attract\EMU\amiga\roms
 romext               .adf
 
-> AMIGA CD32
+# AMIGA CD32
 
 executable           C:\attract\EMU\AMIGA CD32\System\FS-UAE\Windows\x86-64\fs-uae.exe
 args                 --amiga-model=CD32 --fast-memory=8192 --cdrom-drive-0="[romfilename]" --fullscreen --base-dir="C:\attract\EMU\Amiga CD32\Configuration"
 rompath              C:\attract\EMU\AMIGA CD32\roms
 romext               .cue
 
-> ATARI ST / AtariST
+# ATARI ST / AtariST
 
 executable           C:\attract\EMU\AmigaST\hatari.exe
 args                 --fullscreen "[romfilename]"
 rompath              C:\attract\EMU\AmigaST\ROMS
 romext               .st
 
-> Atari Lynx
+# Atari Lynx
 
 executable           C:\attract\EMU\Atari Lynx\mednafen.exe
 args                 "[romfilename]"
 rompath              C:\attract\EMU\Atari Lynx\ROMS
 romext               .lnx
 
-> C64 / Commodore c64
+# C64 / Commodore c64
 
 executable           C:\attract\EMU\C64\x64.exe
 args                 -autostart "[romfilename]" -fullscreen -autostart-warp
 rompath              C:\attract\EMU\C64\ROMS
 romext               .d64;.t64
 
-> DosBOX
+# DosBOX
 
 executable           CMD
 args                 /c "[romfilename]"
@@ -93,7 +93,7 @@ set currentfolder=%%~nx*
 echo %%~nx*
 )
 
-echo "%dosboxpath%" > "%linkspath%%currentfolder%.bat" %1 -exit -fullscreen
+echo "%dosboxpath%" # "%linkspath%%currentfolder%.bat" %1 -exit -fullscreen
 
 
 -Rename your game-folders to correct game-names (e.g. Wolfenstein3D)
@@ -104,7 +104,7 @@ echo "%dosboxpath%" > "%linkspath%%currentfolder%.bat" %1 -exit -fullscreen
 
 
 
-> FBA / Final Burn Alpha / FinalBurn Alpha / FinalBurnAlpha
+# FBA / Final Burn Alpha / FinalBurn Alpha / FinalBurnAlpha
 
 executable           C:\attract\EMU\FBA\fba64.exe
 args                 "[name]"
@@ -113,13 +113,13 @@ romext               .zip
 
 
 
-> Flash
+# Flash
 
 -download the portable version of flash player here
 -create and compile an autoit script with this code (something like flashstarter.au3)
 Code: [Select]
 
-#include <Misc.au3>
+#include <Misc.au3#
 
 run(@ScriptDir & "\flashplayer_32_sa_debug.exe" & " " & $CmdLine[1])
 
@@ -144,58 +144,58 @@ romext               .swf
 
 
 
-> Future Pinball
+# Future Pinball
 
-Note : to enable fullscreen : start Future Pinball > Preferences > Video/Rendering Options > choose Fullscreen > OK
+Note : to enable fullscreen : start Future Pinball # Preferences # Video/Rendering Options # choose Fullscreen # OK
 
 executable           C:\attract\EMU\Future Pinball\Future Pinball.exe
 args                 /open "[romfilename]" /play /exit
 rompath              C:\attract\EMU\Future Pinball\Tables
 romext               .fpt
 
-> GB / Gameboy / Nintendo Game Boy
+# GB / Gameboy / Nintendo Game Boy
 
 executable           C:\attract\EMU\Gameboy\VisualBoyAdvance.exe
 args                 "[romfilename]" --fullscreen
 rompath              C:\attract\EMU\Gameboy\Roms
 romext               .gb
 
-> Gamecube / Game Cube / Nintendo Gamecube
+# Gamecube / Game Cube / Nintendo Gamecube
 
 executable           C:\attract\EMU\Gamecube\Dolphin.exe
 args                 -e "[romfilename]"  --config "Dolphin.Display.Fullscreen=True"
 rompath              C:\attract\EMU\Gamecube\ROMS
 romext               .iso;.gcm
 
-> GBA / GameBoyAdvanced / Gameboy Advanced / Nintendo Game Boy Advanced
+# GBA / GameBoyAdvanced / Gameboy Advanced / Nintendo Game Boy Advanced
 
 executable           C:\attract\EMU\GBA\VisualBoyAdvance.exe
 args                 "[romfilename]" --Fullscreen
 rompath              C:\attract\EMU\GBA\Roms
 romext               .gba;.bin
 
-> Jaguar / ATARI Jaguar
+# Jaguar / ATARI Jaguar
 
 executable           C:\attract\EMU\Jaguar\virtualjaguar.exe
 args                 -d -g -b -f "[romfilename]"
 rompath              C:\attract\EMU\Jaguar\ROMS
 romext               .jag;.j64
 
-> LCD Handheld
+# LCD Handheld
 
 executable           C:\attract\EMU\LCD Handheld\mame.exe
 args                 [name] -skip_gameinfo
 rompath              C:\attract\EMU\LCD Handheld\roms
-romext               .zip;.7z;<DIR>
+romext               .zip;.7z;<DIR#
 
-> MAME
+# MAME
 
 executable           C:\attract\EMU\mame\mame.exe
 args                 [name] -skip_gameinfo
 rompath              C:\attract\EMU\mame\roms
-romext               .zip;.7z;<DIR>
+romext               .zip;.7z;<DIR#
 
-> Megadrive / SEGA Mega Drive / Sega Genesis / GEN / MD
+# Megadrive / SEGA Mega Drive / Sega Genesis / GEN / MD
 
 executable           C:\attract\EMU\megadrive\Fusion.exe
 args                 "[romfilename]" -gen -auto -fullscreen
@@ -203,19 +203,19 @@ rompath              C:\attract\EMU\megadrive\ROMS
 romext               .sms;.sg;.sc;.mv;.gg;.cue;.bin;.zip
 
 
-> MSU1 via bsnes / MSU-1 / Media Streaming Unit 1 with BSNES
+# MSU1 via bsnes / MSU-1 / Media Streaming Unit 1 with BSNES
 
 use BSNES v1.15 from here.
 set DirectInput in BSNES settings before
-start bsnes.exe > Settings > Input > Drivers > Input : Driver : Windows
+start bsnes.exe # Settings # Input # Drivers # Input : Driver : Windows
 
 create a autoit-script and set it in AM (for example : START.au3):
 Code: [Select]
 
 ; set DirectInput in BSNES settings before:
-; start bsnes.exe > Settings > Input > Drivers > Input : Driver : Windows
+; start bsnes.exe # Settings # Input # Drivers # Input : Driver : Windows
 
-#include <Misc.au3>
+#include <Misc.au3#
 
 ;;;;;;;;;;;;;;;;;;;;;   PATHS   ;;;;;;;;;;;;;;;;;;;
 $EXECUTABLE = "C:\attract\EMU\MSU1\bsnes.exe"
@@ -246,10 +246,10 @@ WEnd
 executable           C:\attract\EMU\MSU1\START.exe
 args                 "[name]"
 rompath              C:\attract\EMU\MSU1\ROMS
-romext               <DIR>
+romext               <DIR#
 
 
-> NES / Nintendo Entertainment System
+# NES / Nintendo Entertainment System
 
 executable           C:\attract\EMU\NES\Mesen.exe
 args                 "[romfilename]" /fullscreen /DoNotSaveSettings
@@ -257,12 +257,12 @@ rompath              C:\attract\EMU\NES\ROMS
 romext               .nes
 
 
-> OpenBOR
+# OpenBOR
 
 executable           cmd
 args                 /c cd C:\attract\EMU\OpenBOR\[name] & start OpenBOR.exe & start C:\attract\EMU\OpenBOR\wait_for_ESC.exe
 rompath              C:\attract\EMU\OpenBOR
-romext               <DIR>
+romext               <DIR#
 system               Arcade
 info_source          thegamesdb.net
 nb_mode_wait         3
@@ -271,7 +271,7 @@ exit_hotkey          Escape
 NOTE: ESC-Key of AM doesn't work. So you need an external program like an autoit-script. Create wait_for_ESC.au3 and compile this sourcecode to .exe:
 Code: [Select]
 
-#include <Misc.au3>
+#include <Misc.au3#
 
 While 1
 If _IsPressed ("1B") Then
@@ -288,26 +288,26 @@ WEnd
 -Rename openbor-folders to correct game-names ( C:\attract\EMU\OpenBOR\Night Slasher X )
 
 
-> scumm-vm / ScummVM
+# scumm-vm / ScummVM
 
 executable           C:\attract\EMU\ScummVM\scummvm.exe
 args                 --config="C:\attract\EMU\ScummVM\Myscummvm.ini" -f [name]
 rompath              C:\attract\EMU\ScummVM\ROMS
-romext               <DIR>
+romext               <DIR#
 
-> Sega 32x
+# Sega 32x
 
 executable           C:\attract\EMU\Sega 32x\Fusion.exe
 args                 "[romfilename]" -32x -auto -fullscreen
 rompath              C:\attract\EMU\Sega 32x\ROMS
 romext               .32x
 
-> Sega Dreamcast with demul
+# Sega Dreamcast with demul
 
 create a autoit-script and set it in AM (for example : START.au3) to start games in fullscreen:
 Code: [Select]
 
-#include <Misc.au3>
+#include <Misc.au3#
 
 ShellExecute(@ScriptDir & "\demul.exe", ' -run=dc -image="' & $CmdLine[1] & '"')
 sleep(2000)
@@ -327,7 +327,7 @@ args                 "[romfilename]"
 rompath              C:\attract\EMU\Sega Dreamcast\ROMS
 romext               .cdi
 
-> Sega Saturn
+# Sega Saturn
 
 executable           C:\attract\EMU\Sega Saturn\EmuHawk.exe
 args                 "[romfilename]" --fullscreen
@@ -335,7 +335,7 @@ rompath              C:\attract\EMU\Sega Saturn\ROMS
 romext               .cue
 
 
-> SNES / Super Nintendo Entertainment System / Snes9x
+# SNES / Super Nintendo Entertainment System / Snes9x
 
 executable           C:\attract\EMU\SNES\snes9x-x64.exe
 args                 "[romfilename]" -fullscreen
@@ -351,7 +351,7 @@ rompath              C:\attract\EMU\Sony PS2\ROMS
 romext               .iso;.bin;.mdf;.img
 
 
-> Sony PS1 / Sony PSX / Sony Playstation 1 / Sony Playstation1
+# Sony PS1 / Sony PSX / Sony Playstation 1 / Sony Playstation1
 
 executable           C:\attract\EMU\Sony PSX\ePSXe.exe
 args                  -fullscreen -nogui -loadbin "[romfilename]"
@@ -359,28 +359,28 @@ rompath              C:\attract\EMU\Sony PSX\ROMS
 romext               .cue;.iso
 
 
-> Steam
+# Steam
 
 executable           C:\attract\EMU\Steam\Steam.exe
 args                 -applaunch [name]
 rompath              C:\attract\EMU\Steam\SteamApps
 romext               .acf
 
-> Visual Pinball
+# Visual Pinball
 
 executable           C:\attract\EMU\Visual Pinball\VPinballX.exe
 args                  /play "[romfilename]"
 rompath              C:\attract\EMU\Visual Pinball\Tables
 romext               .vpt;.vpx
 
-> VLC-Movies / Videos via VLC
+# VLC-Movies / Videos via VLC
 
 executable           C:\Program Files\VideoLAN\VLC\vlc.exe
 args                 "[romfilename]" --fullscreen
 rompath              C:\attract\EMU\media\MOVIES
 romext               .avi;.mpg;.mpeg;.mov;.mkv;.mp4
 
-> VLC-mp3 / Music via VLC
+# VLC-mp3 / Music via VLC
 
 executable           C:\Program Files\VideoLAN\VLC\vlc.exe
 args                 "[romfilename]" --fullscreen
@@ -388,14 +388,14 @@ rompath              C:\attract\media\MUSIC
 romext               .mp3;.wav;.m3u;.ogg;.snd;.wma
 
 
-> Wii / Nintendo Wii
+# Wii / Nintendo Wii
 
 executable           C:\attract\EMU\Wii\Dolphin.exe
 args                 -e "[romfilename]"  --config "Dolphin.Display.Fullscreen=True"
 rompath              C:\attract\EMU\Wii\ROMS
 romext               .iso;.wbfs
 
-> windows_games / Windows Games
+# windows_games / Windows Games
 
 executable           cmd
 args                 /c "[romfilename]"
@@ -405,7 +405,7 @@ romext               .lnk;.bat
 create a 'main-folder' for all games/roms; create to this folder shortcuts/link-files (.lnk) of your exe-files
 
 
-> WinKawaks for special "Winkawaks-Roms" CPS1 / CPS2 / NeoGeo / CPS-1 / CPS-2 / Neo Geo
+# WinKawaks for special "Winkawaks-Roms" CPS1 / CPS2 / NeoGeo / CPS-1 / CPS-2 / Neo Geo
 
 executable           "WinKawaks.exe"
 args                 [name] -fullscreen
@@ -416,17 +416,17 @@ romext               .zip
 executable           C:\attract\EMU\WinKawaks\mame.exe
 args                 [name] -skip_gameinfo
 rompath              C:\attract\EMU\WinKawaks\roms
-romext               .zip;.7z;<DIR>
+romext               .zip;.7z;<DIR#
 
 
-> ZSNES / SNES / Super Nintendo Entertainment System
+# ZSNES / SNES / Super Nintendo Entertainment System
 
 executable           C:\attract\EMU\zsnes\zsnesw.exe
 args                 -m "[romfilename]"
 rompath              C:\attract\EMU\zsnes\ROMS
 romext               .smc
 
-> ZX Spectrum / Sinclair ZX Spectrum
+# ZX Spectrum / Sinclair ZX Spectrum
 
 executable           C:\attract\EMU\ZX Spectrum\fuse.exe
 args                 --full-screen "[romfilename]" --disk-try-merge always
@@ -478,9 +478,9 @@ args [name]
 extension  .nul
 
 
-open your KODI folder (in my case : C:\attract\EMU\KODI) > create shortcut of Kodi.exe > rename it to Start KODI
+open your KODI folder (in my case : C:\attract\EMU\KODI) # create shortcut of Kodi.exe # rename it to Start KODI
 
-start AM > press TAB > Emulators > Add Emulator > KODI
+start AM # press TAB # Emulators # Add Emulator # KODI
 Code: [Select]
 
 executable           cmd
@@ -494,7 +494,7 @@ Generate Collection/Rom List
 now you have a system called KODI with one rom file there : Start KODI
 this rom file is simply a shortcut to start the Kodi.exe
 
-Instead creating an emulator system each tool, create a folder called TOOLS > create shortcut for all your .exe, .bat and so on > put the shortcuts (.lnk files) to this folder > create in AM an emulator called TOOLS > now you have an overview/collection of all your tools
+Instead creating an emulator system each tool, create a folder called TOOLS # create shortcut for all your .exe, .bat and so on # put the shortcuts (.lnk files) to this folder # create in AM an emulator called TOOLS # now you have an overview/collection of all your tools
 
 
 Nebula 2.25b
@@ -509,9 +509,9 @@ MFME
 executable           F:\HyperPC\Emulators\MFME 51\MFME.exe
 args                 [rompath][name]\[name].gam"
 rompath              H:\HyperPC\Roms\Fruit Machines
-romext               <DIR>
+romext               <DIR#
 
-MSX/MSX2-> Blue MSX
+MSX/MSX2-# Blue MSX
 
 executable           D:\Emuladores\blueMSXv282full\bluemsx.exe
 args                 /fullscreen /rom1 "[romfilename]"
@@ -519,7 +519,7 @@ workdir              D:\Emuladores\blueMSXv282full\
 rompath              D:\Emuladores\blueMSXv282full\Games
 romext               .zip;.7z
 
-Sam Coupe-> Sim Coupe
+Sam Coupe-# Sim Coupe
 
 executable           D:\Emuladores\SAMCopue\SimCoupe.exe
 args                 -disk1 "[rompath][name]".zip -autoboot yes -fullscreen 1
@@ -527,7 +527,7 @@ workdir              D:\Emuladores\SAMCopue
 rompath              D:\Emuladores\SAMCopue\SamCmerge
 romext               .zip
 
-Atari ST-> Hatari (you need to create a .cfg file for each game)
+Atari ST-# Hatari (you need to create a .cfg file for each game)
 
 executable           D:\Emuladores\hatari-2.1.0_windows64\hatari.exe
 args                 -c "[rompath][name]".cfg
@@ -535,7 +535,7 @@ workdir              D:\Emuladores\hatari-2.1.0_windows64\
 rompath              D:\Emuladores\hatari-2.1.0_windows64\ROMS
 romext               .cfg
 
-AMIGA CD32-> FS UAE (you need to create a .FS-UAE file for each game)
+AMIGA CD32-# FS UAE (you need to create a .FS-UAE file for each game)
 
 executable           D:\Emuladores\Amiga\Launcher.exe
 args                 ./Configurations/"[name]".FS-UAE
@@ -543,7 +543,7 @@ workdir              D:\Emuladores\Amiga\
 rompath              D:\Emuladores\Amiga\Configurations
 romext               .fs-uae
 
-Commodore Amiga "1200"-> FS UAE
+Commodore Amiga "1200"-# FS UAE
 
 executable           D:\Emuladores\Amiga\Launcher.exe
 args                 --config:amiga-model=A1200 "[rompath][name]".zip
@@ -551,7 +551,7 @@ workdir              D:\Emuladores\Amiga\
 rompath              D:\Emuladores\Amiga\Floppies\
 romext               .zip
 
-PC-> Windows/DOS-BOX (you need to create a .bat file for each game and for Dos-Box you also need a create a .conf file for each game)
+PC-# Windows/DOS-BOX (you need to create a .bat file for each game and for Dos-Box you also need a create a .conf file for each game)
 
 executable           cmd
 args                 /c "[romfilename]"
@@ -564,29 +564,29 @@ romext               .bat
 cd "directorygame"
 call ..\dosbox.exe -conf "game.conf" -noconsole
 
-Apple II/II+,Atari Lynx,Neo Geo Pocket (Color),WonderSwan,GameBoy (Color),GameBoy Advance,Nintendo Entertainment System,Super Nintendo Entertainment System/Super Famicom,Virtual Boy,PC Engine/TurboGrafx 16 (CD),SuperGrafx,PC-FX,Sega Game ,ear,Sega Genesis/Megadrive,Sega Master System,Sega Saturn (experimental, x86_64 only),Sony PlayStation-> Mednafen
+Apple II/II+,Atari Lynx,Neo Geo Pocket (Color),WonderSwan,GameBoy (Color),GameBoy Advance,Nintendo Entertainment System,Super Nintendo Entertainment System/Super Famicom,Virtual Boy,PC Engine/TurboGrafx 16 (CD),SuperGrafx,PC-FX,Sega Game ,ear,Sega Genesis/Megadrive,Sega Master System,Sega Saturn (experimental, x86_64 only),Sony PlayStation-# Mednafen
 
 executable           D:\Emuladores\mednafen-0.9.48-win64\mednafen.exe
 args                 "[romfilename]"
 rompath              D:\MAME 0.193\software\System
 romext               .zip
 
-Dreamcast, Naomi, Naomi 2, Atomis Wave, Hikaru, Cave CV1000, Gaelco-> Demul
+Dreamcast, Naomi, Naomi 2, Atomis Wave, Hikaru, Cave CV1000, Gaelco-# Demul
 
 executable           D:\Emuladores\demul07_111117\demul.exe
 args                 -run=system -rom=[name]
 workdir              D:\Emuladores\demul07_111117\
 rompath              D:\System\Roms
-romext               .zip;.7z;<DIR>
+romext               .zip;.7z;<DIR#
 
-Spectrum ZX-> Fuse
+Spectrum ZX-# Fuse
 
 executable           D:\Emuladores\Speculator 8.0\fuse.exe
 args                 "[romfilename]"
 rompath              D:\MAME 0.193\software\SpectrumZX
 romext               .zip
 
-Amstrad CPC-> WinAPE
+Amstrad CPC-# WinAPE
 
 executable           D:\Emuladores\WinAPE20B2\winape.exe
 args                 "[rompath][name]".zip\:"[name]".dsk /a
@@ -619,7 +619,7 @@ Exit Hotkey   Esc
 executable           C:\_Attract-Mode\emulators\NEO GEO\winkwaks\WinKawaks.exe
 args                 [name] -fullscreen
 rompath              C:\_Attract-Mode\emulators\NEO GEO\winkwaks\roms\neo geo
-romext               .zip;.7z;.rar;<DIR>
+romext               .zip;.7z;.rar;<DIR#
 system               NEO GEO
 
 Yabause - Sega Saturn Emulator
@@ -633,7 +633,7 @@ amstrad cpc
 executable         d:\sosimple\Portaible\MAME\MAME209\MAMEUI64v209nonag\mame64.exe
 args                 cpc6128 -flop1 "D:\sosimple\Portaible\MAME\AMSTRAD\dsk\[name].dsk" -ui_active -autoboot_command "run\"[name]\n" -autoboot_delay 2 -cfg_directory "D:\sosimple\Portaible\MAME\AMSTRAD\cfg\[name]"
 rompath            D:\sosimple\Portaible\MAME\AMSTRAD\dsk
-romext               .dsk;.7z;.zip;<DIR>
+romext               .dsk;.7z;.zip;<DIR#
 
 
 executable           C:\GAMES\Steam\Steam.exe
@@ -649,14 +649,14 @@ romext               .zip;.7z;<DIR
 
 
 
-> 3DO / 3DO Interactive Multiplayer / Panasonic 3DO
+# 3DO / 3DO Interactive Multiplayer / Panasonic 3DO
 
 executable           C:\attract\EMU\3DO\4DO.exe
 args                 --StartFullScreen -StartLoadFile "[romfilename]"
 rompath              C:\attract\EMU\3DO\ROMS
 romext               .iso
 
-> 3DS / Nintendo 3DS
+# 3DS / Nintendo 3DS
 
 executable           C:\attract\EMU\3DS\citra-qt.exe
 args                 "[romfilename]"
@@ -664,7 +664,7 @@ rompath              C:\attract\EMU\3DS\ROMS
 romext               .3ds;.3dsx
 
 
-> Atari 2600
+# Atari 2600
 
 executable           C:\attract\EMU\Atari 2600\EmuHawk.exe
 args                 "[romfilename]" --fullscreen
@@ -672,7 +672,7 @@ rompath              C:\attract\EMU\Atari 2600\ROMS
 romext               .a26
 
 
-> Atari 5200
+# Atari 5200
 
 executable           "kat5200.exe"
 args                 "[romfilename]"
@@ -680,7 +680,7 @@ workdir              C:\attract\EMU\Atari 5200
 rompath              C:\attract\EMU\Atari 5200\ROMS
 romext               .a52
 
-> CPS1 / Capcom Play System 1 / CPS-1
+# CPS1 / Capcom Play System 1 / CPS-1
 
 executable           "nebula.exe"
 args                 [name]
@@ -689,7 +689,7 @@ rompath              C:\attract\EMU\CPS1\roms
 romext               .zip
 
 
-> CPS2 / Capcom Play System 2 / CPS-2
+# CPS2 / Capcom Play System 2 / CPS-2
 
 executable           "nebula.exe"
 args                 [name]
@@ -699,7 +699,7 @@ romext               .zip
 
 
 
-> Game Gear / SEGA GameGear / GG
+# Game Gear / SEGA GameGear / GG
 
 executable           C:\attract\EMU\GameGear\Fusion.exe
 args                 "[romfilename]" -gg -auto -fullscreen
@@ -708,7 +708,7 @@ romext               .sms;.sg;.sc;.mv;.gg;.cue;.bin;.zip
 system               Sega Game Gear
 
 
-> Master System / SEGA MasterSystem / SMS
+# Master System / SEGA MasterSystem / SMS
 
 executable           C:\attract\EMU\Sega Master System\Fusion.exe
 args                 "[romfilename]" -sms -auto -fullscreen
@@ -717,7 +717,7 @@ romext               .sms;.sg;.sc;.mv;.gg;.cue;.bin;.zip
 system               Sega Master System
 
 
-> Mega CD / SEGA MegaCD / SEGA CD / SCD
+# Mega CD / SEGA MegaCD / SEGA CD / SCD
 
 executable           C:\attract\EMU\Sega Mega CD\Fusion.exe
 args                 "[romfilename]" -scd -fullscreen
@@ -731,7 +731,7 @@ eu_mcd1_9210.bin
 
 
 
-> NDS via DeSmuME / Nintendo DS with DeSmuME
+# NDS via DeSmuME / Nintendo DS with DeSmuME
 
 Note : Using DeSmuME, it opens a nag screen after loading a romfile.
 use this autoit script (START.au3) to remove nag screen
@@ -744,7 +744,7 @@ romext               .nds
 
 Code: [Select]
 
-#include <Misc.au3>
+#include <Misc.au3#
 
 ;get/overgive ROM from CMD
 ShellExecute(@ScriptDir & "\DeSmuME_0.9.11_x64.exe", ' ' & $CmdLine[1] & '"')
@@ -772,16 +772,16 @@ WEnd
 
 
 
-> Neo Geo / NeoGeo MVS / SNK Multi Video System
+# Neo Geo / NeoGeo MVS / SNK Multi Video System
 
 executable           C:\attract\EMU\NeoGeo\mame.exe
 args                 [name] -skip_gameinfo
 rompath              C:\attract\EMU\NeoGeo\roms
-romext               .zip;.7z;<DIR>
+romext               .zip;.7z;<DIR#
 
 
 
-> NES FDS / Nintendo Entertainment System - Famicom Disk System
+# NES FDS / Nintendo Entertainment System - Famicom Disk System
 
 executable           C:\attract\EMU\NES Famicom Disk System\Mesen.exe
 args                 "[romfilename]" /fullscreen /DoNotSaveSettings
@@ -790,7 +790,7 @@ romext               .fds
 
 
 
-> PC Engine / TurboGrafx16 / NEC Turbografx 16 / Turbografix 16
+# PC Engine / TurboGrafx16 / NEC Turbografx 16 / Turbografix 16
 
 executable           C:\attract\EMU\PC Engine - Turbografx16\EmuHawk.exe
 args                 "[romfilename]" --fullscreen
@@ -799,7 +799,7 @@ romext               .pce
 
 
 
-> SuFami Turbo via ZSNES / Nintendo Super Famicom Turbo with ZSNES
+# SuFami Turbo via ZSNES / Nintendo Super Famicom Turbo with ZSNES
 
 executable           C:\attract\EMU\SuFami Turbo\zsnesw.exe
 args                 -m "[romfilename]"
@@ -808,13 +808,13 @@ romext               .st
 
 
 NOTE : you need stbios.bin (filesize : 256 kb) or downoad Sufami BIOS.smc (same size; rename the file to stbios.bin). Set path to this file in ZSNES.
-start Zsnes > Config > Paths > Sufami Turbo : Path_to_file\stbios.bin
+start Zsnes # Config # Paths # Sufami Turbo : Path_to_file\stbios.bin
 
 NOTE : with ZSNES and Snex9X, you only could import one cartridge.
 So you can't share data between two games/cartridges.
 
 
-> SuFami Turbo via BSNES / Nintendo Super Famicom Turbo with BSNES
+# SuFami Turbo via BSNES / Nintendo Super Famicom Turbo with BSNES
 
 NOTE : with BSNES, you can use Sufami Turbo crossplay / share data between two games/cartridges.
 use version v1.15
@@ -829,8 +829,8 @@ romext               .st
 
 Code: [Select]
 
-#include <MsgBoxConstants.au3>
-#include <Misc.au3>
+#include <MsgBoxConstants.au3#
+#include <Misc.au3#
 
 $EXECUTABLE = "C:\attract\EMU\SuFami Turbo\bsnes.exe"
 $ROMPATH = "C:\attract\EMU\SuFami Turbo\ROMS\"
@@ -850,7 +850,7 @@ Exit
 ExitLoop
 EndIf
 
-If $iResult <> $IDOK Then ExitLoop
+If $iResult <# $IDOK Then ExitLoop
 WEnd
 FileClose($hSearch)
 
@@ -873,7 +873,7 @@ WEnd
 
 
 
-> Super Gameboy 1 via BSNES / Nintendo Super Game Boy 1 with BSNES
+# Super Gameboy 1 via BSNES / Nintendo Super Game Boy 1 with BSNES
 
 NOTE : with BSNES, you can load Gameboy Games with Super Gameboy 1 Romfile.
 use version v1.15
@@ -889,9 +889,9 @@ romext               .gb
 Code: [Select]
 
 ; set DirectInput in BSNES settings before:
-; start bsnes.exe > Settings > Input > Drivers > Input : Driver : Windows
+; start bsnes.exe # Settings # Input # Drivers # Input : Driver : Windows
 
-#include <Misc.au3>
+#include <Misc.au3#
 
 ;;;;;;;;;;;;;;;;;;;;;   PATHS   ;;;;;;;;;;;;;;;;;;;
 $EXECUTABLE = "C:\attract\EMU\Super Gameboy 1\bsnes.exe"
@@ -920,7 +920,7 @@ WEnd
 
 
 
-> Super Gameboy 2 via BSNES / Nintendo Super Game Boy 2 with BSNES
+# Super Gameboy 2 via BSNES / Nintendo Super Game Boy 2 with BSNES
 
 NOTE : with BSNES, you can load Gameboy Games with Super Gameboy 2 Romfile.
 use version v1.15
@@ -936,9 +936,9 @@ romext               .gb
 Code: [Select]
 
 ; set DirectInput in BSNES settings before:
-; start bsnes.exe > Settings > Input > Drivers > Input : Driver : Windows
+; start bsnes.exe # Settings # Input # Drivers # Input : Driver : Windows
 
-#include <Misc.au3>
+#include <Misc.au3#
 
 ;;;;;;;;;;;;;;;;;;;;;   PATHS   ;;;;;;;;;;;;;;;;;;;
 $EXECUTABLE = "C:\attract\EMU\Super Gameboy 2\bsnes.exe"
@@ -967,7 +967,7 @@ WEnd
 
 
 
-> Wonderswan / Bandai Wonder Swan
+# Wonderswan / Bandai Wonder Swan
 
 executable           C:\attract\EMU\Wonderswan\EmuHawk.exe
 args                 "[romfilename]" --fullscreen
@@ -976,7 +976,7 @@ romext               .ws
 
 
 
-> Wonderswan Color / Bandai Wonder Swan Color
+# Wonderswan Color / Bandai Wonder Swan Color
 
 executable           C:\attract\EMU\Wonderswan Color\EmuHawk.exe
 args                 "[romfilename]" --fullscreen
@@ -991,19 +991,19 @@ rompath              D:\ARCADE\EMU\neogeo\roms
 romext               .zip
 
 
-> Daphne / Laserdisc / LD
+# Daphne / Laserdisc / LD
 
 keep always the same folder and file names (here : lair and badlands)
 
 -extract games to rom folder:
-C:\attract\EMU\Daphne\roms\lair     =>     C:\attract\EMU\Daphne\roms\lair\dl_f2_u1.bin and so on
+C:\attract\EMU\Daphne\roms\lair     =#     C:\attract\EMU\Daphne\roms\lair\dl_f2_u1.bin and so on
 
-C:\attract\EMU\Daphne\roms\badlands     =>     C:\attract\EMU\Daphne\roms\badlands\badlands.a13 and so on
+C:\attract\EMU\Daphne\roms\badlands     =#     C:\attract\EMU\Daphne\roms\badlands\badlands.a13 and so on
 
 -extract media files (video and sound) to a folder:
-C:\attract\EMU\Daphne\mpeg2\lair     =>     C:\attract\EMU\Daphne\mpeg2\lair\lair.m2v and so on
+C:\attract\EMU\Daphne\mpeg2\lair     =#     C:\attract\EMU\Daphne\mpeg2\lair\lair.m2v and so on
 
-C:\attract\EMU\Daphne\mpeg2\badlands     =>     C:\attract\EMU\Daphne\mpeg2\badlands\badlands-pc.m2v and so on
+C:\attract\EMU\Daphne\mpeg2\badlands     =#     C:\attract\EMU\Daphne\mpeg2\badlands\badlands-pc.m2v and so on
 
 -create a textfile each game, that contains the path and filename to media files:
 C:\attract\EMU\Daphne\framefile\lair.txt
