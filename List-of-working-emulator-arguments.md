@@ -1068,3 +1068,27 @@ start "" "demul.exe" -run=naomi -customrom="D:\Arcade\EMU\Naomi\Demul\roms\Kenju
 
 executable           cmd
 args                     /k ""[rompath]..\..\emustarters\startemulation.cmd" ..\RetroArch\retroarch.exe ..\RetroArch\cores\mesen-s_libretro.dll "[rompath][name][romext]" "%USERPROFILE%\.RetroArch\config\snes.cfg""
+
+
+
+# Super Game Boy 1
+executable            \\network\networkfolder\RetroArch\retroarch.exe
+args                 "..\..\roms\super gb\Super Gameboy (J) (V1.2) [R-Euro+USA][!].smc" -L ..\..\RetroArch\cores\bsnes_libretro.dll --subsystem sgb "[romfilename]"
+workdir              \\network\networkfolder\roms\nintendo game Boy color
+rompath              \
+romext               .gbc
+
+# Super Game Boy 2
+executable            \\ARCWONDERSDATA\Arc of Wonders\RetroArch\retroarch.exe
+args                 "..\..\roms\super gb\Super Gameboy 2 (J) (V1.16) [!].smc" -L ..\..\RetroArch\cores\bsnes_libretro.dll --subsystem sgb "[romfilename]"
+workdir              \\ARCWONDERSDATA\Arc of Wonders\roms\nintendo game Boy color
+rompath              \
+romext               .gbc
+
+# batch files
+
+executable           $PROGDIR\options\emulators\"
+args                 "[romfilename]"
+workdir              $PROGDIR\options\
+rompath              Options\
+romext               .bat
