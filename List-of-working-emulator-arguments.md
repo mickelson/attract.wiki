@@ -1092,3 +1092,7 @@ args                 "[romfilename]"
 workdir              $PROGDIR\options\
 rompath              Options\
 romext               .bat
+
+# run any app/batch outside of attractmode - disconnects from attract: great for switching to another frontend or game system
+executable           cmd.exe
+args                 /C start "" /min /I "[romfilename]"
