@@ -12,15 +12,16 @@ There is an package in the Arch User Repository that will download and compile t
 
 Above not working in some cases.
 Recent successful build (tested in Garuda) in 2022 actually looks like
-`$ git clone https://aur.archlinux.org/attract-git.git
 
-`extract by whatever means
+`$ git clone https://aur.archlinux.org/attract-git.git`
 
-`$ cd attract-git
+then extract by whatever means (file located in current command line directory)
 
-`$ makepkg -s
+`$ cd attract-git`
+
+`$ makepkg -s`
      
-             ### The version below will change, and the file extension too. Look for the file that was created in the same folder you ran makepkg in. Or use tab in the command line to complete the filname.
-`$ sudo pacman -U attract-git-2.6.1.r60-1-x86_64.pkg.tar.zst 
+             ### The version below will change, and the file extension too. Look for the file that was created in the same folder you ran makepkg in. Or use tab in the command line to complete the filename.
+`$ sudo pacman -U attract-git-2.6.1.r60-1-x86_64.pkg.tar.zst` 
 
 
