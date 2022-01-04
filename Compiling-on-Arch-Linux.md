@@ -10,18 +10,18 @@ There is an package in the Arch User Repository that will download and compile t
 
 `# pacman -U attract-git.xxxxxxxxxxxxxxxx.pkg.tar.xz`
 
-Above not working in some cases.
+ALTERNATE METHOD:
+Above not working in some cases. Paste the whole below command set into the terminal and all will execute.
 Recent successful build (tested in Garuda) in 2022 actually looks like
 
-`$ git clone https://aur.archlinux.org/attract-git.git`
+    git clone https://aur.archlinux.org/attract-git.git
 
-then extract by whatever means (file located in current command line directory)
+    cd attract-git
 
-`$ cd attract-git`
+    makepkg -s
 
-`$ makepkg -s`
+The file version below will change, and the file extension too. Look for the file that was created in the same folder you ran makepkg in. Or use tab in the command line to complete the filename.
      
-             ### The version below will change, and the file extension too. Look for the file that was created in the same folder you ran makepkg in. Or use tab in the command line to complete the filename.
-`$ sudo pacman -U attract-git-2.6.1.r60-1-x86_64.pkg.tar.zst` 
+    sudo pacman -U attract-git-2.6.1.r60-1-x86_64.pkg.tar.zst 
 
 
