@@ -22,6 +22,6 @@ Recent successful build (tested in Garuda) in 2022 actually looks like
 
     sudo pacman -U *.pkg.*
 
-Using the asterisk should be safe since there is only one possible match
+Using the asterisk should be safe since there is only one possible match and is there because the version will change often
 
 
