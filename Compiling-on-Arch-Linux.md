@@ -20,8 +20,8 @@ Recent successful build (tested in Garuda) in 2022 actually looks like
 
     makepkg -s
 
-The file version below will change, and the file extension too. Look for the file that was created in the same folder you ran makepkg in. Or use tab in the command line to complete the filename.
-     
-    sudo pacman -U attract-git-2.6.1.r60-1-x86_64.pkg.tar.zst 
+    sudo pacman -U *.pkg.*
+
+Using the asterisk should be safe since there is only one possible match
 
 
