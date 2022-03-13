@@ -78,7 +78,7 @@ command line arguments example for higan (bsnes):
 NOTE:
 -Install dosbox
 -Create a batch-file dosbox_generator.bat with this source-code (modify your paths to a 'main-link-folder' and DOSBox.exe:
-Code: [Select]
+
 
     @echo off
     SET linkspath=C:\attract\EMU\DosBox\ROMS\
@@ -118,7 +118,6 @@ Code: [Select]
 
 -download the portable version of flash player here
 -create and compile an autoit script with this code (something like flashstarter.au3)
-Code: [Select]
 
     #include <Misc.au3#
 
@@ -211,7 +210,6 @@ set DirectInput in BSNES settings before
 start bsnes.exe # Settings # Input # Drivers # Input : Driver : Windows
 
 create a autoit-script and set it in AM (for example : START.au3):
-Code: [Select]
 
     ; set DirectInput in BSNES settings before:
     ; start bsnes.exe # Settings # Input # Drivers # Input : Driver : Windows
@@ -270,7 +268,6 @@ Code: [Select]
     exit_hotkey          Escape
 
 NOTE: ESC-Key of AM doesn't work. So you need an external program like an autoit-script. Create wait_for_ESC.au3 and compile this sourcecode to .exe:
-Code: [Select]
 
     -#include <Misc.au3#
 
@@ -306,7 +303,6 @@ Code: [Select]
 # Sega Dreamcast with demul
 
 create a autoit-script and set it in AM (for example : START.au3) to start games in fullscreen:
-Code: [Select]
 
     #include <Misc.au3#
 
@@ -483,7 +479,6 @@ Make nul files. That is create a empty txt file and rename it 1.nul 2.nul..ect..
 open your KODI folder (in my case : C:\attract\EMU\KODI) # create shortcut of Kodi.exe # rename it to Start KODI
 
 start AM # press TAB # Emulators # Add Emulator # KODI
-Code: [Select]
 
     executable           cmd
     args                 /c "[romfilename]"
@@ -748,8 +743,6 @@ use this autoit script (START.au3) to remove nag screen
     romext               .nds
 
 
-Code: [Select]
-
     -#include <Misc.au3#
 
     ;get/overgive ROM from CMD
@@ -833,7 +826,6 @@ NOTE : use this autoit script (START.au3), to import two games in AM:
     romext               .st
 
 
-Code: [Select]
 
     -#include <MsgBoxConstants.au3#
     -#include <Misc.au3#
@@ -937,7 +929,6 @@ NOTE : use this autoit script (START.au3), to import GameBoy games in AM:
     romext               .gb
 
 
-Code: [Select]
 
     ; set DirectInput in BSNES settings before:
     ; start bsnes.exe # Settings # Input # Drivers # Input : Driver : Windows
