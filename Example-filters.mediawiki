@@ -7,7 +7,8 @@ Requires CATVER.INI. Filters out bootleg/prototype/terrible/unplayable games for
 
 <pre>
         global_filter
-                exception            Name equals 3wonders|cyberbal2p|ddcrew2|gauntlet2p|gaunt22p|goldnaxej|lifefrcej|mainevt2p|metamrphj|mshvsfj|nslasherj|rampart2p|rastsaga|robocop2j|rtypeleoj|rygarj|ryukendn|sf2hfj|sf2cejc|sf2j>
+                exception            Name equals 3wonders|cyberbal2p|ddcrew2|gauntlet2p|gaunt22p|goldnaxej|lifefrcej|mainevt2p|metamrphj|mshvsfj|nslasherj|rampart2p|rastsaga|robocop2j|rtypeleoj|rygarj|ryukendn|sf2hfj|sf2cejc|sf2jl|sfiii3r1|sfz2al|simpsons2p|ssf2xj|ssridersebd|terrafj|tgm2p|thunderxj|tmnt2pj|uccopsar|vendettaj|wbmlvcd|xexexj
+
                 rule                 Rotation equals 0|180
                 rule                 CloneOf not_contains .
                 rule                 Manufacturer not_contains bootleg|unknown|?
@@ -21,7 +22,7 @@ Requires CATVER.INI. Filters out bootleg/prototype/terrible/unplayable games for
                 rule                 Control contains 2-way|4-way|8-way|only_buttons
                 rule                 Control not_contains gambling|positional|pedal|analog
                 rule                 Status equals good|imperfect
-                rule                 Name not_equals cyberbal|ddcrew|gauntlet|gaunt2|goldnaxe|salamand|mainevt|metamrph|mshvsf|nslasher|rampart|rastan|robocop2|rtypeleo|rygar|shadoww|sf2hf|sf2ce|sf2|sfiii3|sfz2a|simpsons|ssf2t|ss>
+                rule                 Name not_equals cyberbal|ddcrew|gauntlet|gaunt2|goldnaxe|salamand|mainevt|metamrph|mshvsf|nslasher|rampart|rastan|robocop2|rtypeleo|rygar|shadoww|sf2hf|sf2ce|sf2|sfiii3|sfz2a|simpsons|ssf2t|ssriders|terraf|tgm2|thunderx|tmnt|uccops|vendetta|wbml|xexex
         filter               "All Games"
                 sort_by                 Title
         filter               "Most Played"
