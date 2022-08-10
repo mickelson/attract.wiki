@@ -6,21 +6,113 @@ These filter sections should be added to the 'attract.cfg' file under the emulat
 Requires CATVER.INI. Filters out bootleg/prototype/terrible/unplayable games for use in a standard joystick arcade cabinet. Note we exclude favourites - they are found in a second filter.
 
 <pre>
-   filter               "Horizontal Games"
-      rule                 Title not_contains bootleg|prototype|Sports|Trivia|Quiz|Mahjong
-      rule                 Year not_contains ?
-      rule                 Manufacturer not_contains bootleg
-      rule                 Category not_contains Mature|Quiz|Sports|Mahjong|Casino
-      rule                 Players equals 1|2
-      rule                 Rotation equals 0|180
-      rule                 Control contains joystick
-      rule                 Control contains 2-way|4-way|8-way
-      rule                 Status equals good|imperfect
-      rule                 DisplayCount equals 1
-      rule                 DisplayType equals raster
-      rule                 Favourite not_equals 1
-   filter               "Favourite Games" 
-      rule                 Favourite equals 1
+        global_filter
+                exception            Name equals 3wonders|cyberbal2p|ddcrew2|gauntlet2p|gaunt22p|goldnaxej|lifefrcej|mainevt2p|metamrphj|mshvsfj|nslasherj|rampart2p|rastsaga|robocop2j|rtypeleoj|rygarj|ryukendn|sf2hfj|sf2cejc|sf2j>
+                rule                 Rotation equals 0|180
+                rule                 CloneOf not_contains .
+                rule                 Manufacturer not_contains bootleg|unknown|?
+                rule                 DisplayCount equals 1
+                rule                 Players contains 1|2
+                rule                 Title not_contains bootleg|prototype|Sports|Trivia|Quiz|Mahjong
+                rule                 Category not_contains Mature|Quiz|Mahjong|Casino|Redemption|Utilities|Tabletop|Medal|Unknown|Compilation|Mini-Game|Music
+                rule                 DisplayType equals raster
+                rule                 Year not_contains ?
+                rule                 Control contains joystick|only_buttons
+                rule                 Control contains 2-way|4-way|8-way|only_buttons
+                rule                 Control not_contains gambling|positional|pedal|analog
+                rule                 Status equals good|imperfect
+                rule                 Name not_equals cyberbal|ddcrew|gauntlet|gaunt2|goldnaxe|salamand|mainevt|metamrph|mshvsf|nslasher|rampart|rastan|robocop2|rtypeleo|rygar|shadoww|sf2hf|sf2ce|sf2|sfiii3|sfz2a|simpsons|ssf2t|ss>
+        filter               "All Games"
+                sort_by                 Title
+        filter               "Most Played"
+                sort_by              PlayedTime
+                reverse_order        true
+                list_limit           25
+        filter               "Beat 'em up Games"
+                rule                 Category equals Fight.+2.5D
+        filter               "Driving Games"
+                rule                 Category equals Driving.+
+        filter               "Fighting Games"
+                rule                 Category equals Fight.+Versus
+                sort_by              Series
+        filter               "Maze Games"
+                rule                 Category equals Maze.+
+        filter               "Platform Games"
+                rule                 Category contains Jump
+        filter               "Platform Fighting Games"
+                rule                 Category equals Platform.+
+                rule                 Category contains Fight
+        filter               "Platform Shooting Games"
+                rule                 Category equals Platform.+
+                rule                 Category contains Shoot
+        filter               "Puzzle Games"
+                rule                 Category equals Puzzle.+
+        filter               "Shooting Games"
+                rule                 Category equals Shooter.+
+                rule                 Category not_equals Shooter.+Horizontal
+                rule                 Category not_equals Shooter.+Vertical
+                rule                 Category not_equals Shooter.+Diagonal
+        filter               "SHMUP Games"
+                rule                 Category equals (Shooter.+Horizontal)|(Shooter.+Vertical)|(Shooter.+Diagonal)
+        filter               "Sports Games"
+                rule                 Category equals Sport.+
+        filter               "© Bally/Midway"
+                rule                 Manufacturer equals (Ball.*)|(Midwa.*)|(.*/.Ball.*)|(.*/.Midwa.*)
+        filter               "© Capcom"
+                rule                 Manufacturer equals (Capco.*)|(.*/.Capco.*)
+        filter               "© Data East"
+                rule                 Manufacturer equals (Data.Eas.*)|(.*/.Data.Eas.*)
+        filter               "© Irem"
+                rule                 Manufacturer equals (Ire.*)|(.*/.Ire.*)
+        filter               "© Jaleco"
+                rule                 Manufacturer equals (Jalec.*)|(.*/.Jalec.*)
+        filter               "© Konami"
+                rule                 Manufacturer equals (Konam.*)|(.*/.Konam.*)
+        filter               "© Namco"
+                rule                 Manufacturer equals (Namc.*)|(.*/.Namc.*)
+        filter               "© Sega"
+                rule                 Manufacturer equals (Seg.*)|(.*/.Seg.*)
+        filter               "© SNK"
+                rule                 Manufacturer equals (SN.*)|(.*/.SN.*)
+        filter               "© Taito"
+                rule                 Manufacturer equals (Tait.*)|(.*/.Tait.*)
+        filter               "© Video System Co."
+                rule                 Manufacturer equals (Visc.*)|(Video.System.Co.*)|(.*/.Visc.*)|(.*/.Video.System.C.*)
+        filter               "Golden Age - 1978-1983"
+                rule                 Year equals 1978|1979|1980|1981|1982|1983
+        filter               "Released in 1984"
+                rule                 Year equals 1984
+        filter               "Released in 1985"
+                rule                 Year equals 1985
+        filter               "Released in 1986"
+                rule                 Year equals 1986
+        filter               "Released in 1987"
+                rule                 Year equals 1987
+        filter               "Released in 1988"
+                rule                 Year equals 1988
+        filter               "Released in 1989"
+                rule                 Year equals 1989
+        filter               "Released in 1990"
+                rule                 Year equals 1990
+        filter               "Released in 1991"
+                rule                 Year equals 1991
+        filter               "Released in 1992"
+                rule                 Year equals 1992
+        filter               "Released in 1993"
+                rule                 Year equals 1993
+                rule                 Year equals 1994
+        filter               "Released in 1995"
+                rule                 Year equals 1995
+        filter               "Released in 1996"
+                rule                 Year equals 1996
+        filter               "Released in 1997"
+                rule                 Year equals 1997
+        filter               "Released in 1998"
+                rule                 Year equals 1998
+        filter               "Released in 1999"
+                rule                 Year equals 1999
+        filter               "Released after 1999..."
+                rule                 Year equals 20..
 </pre>
 
 ===Vertical Games===
