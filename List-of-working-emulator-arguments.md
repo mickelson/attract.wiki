@@ -9,6 +9,13 @@ command line argument to ensure escape exits the emulator instead of switching b
 command line arguments example for higan (bsnes):
 -f -L P:\emulators\retroarch\cores\bsnes_balanced_libretro.dll "[romfilename]"
 
+# Retroarch via flatpak:
+    executable           flatpak
+    args                 run org.libretro.RetroArch -L $HOME/.var/app/org.libretro.RetroArch/config/retroarch/cores/snes9x2002_libretro.so "[romfilename]"
+    rompath              $HOME/snes9x/roms/
+    romext               .zip;.7z;.bin;.fig;.mgd;.sfc;.smc;.swc
+
+
 # Future Pinball
     executable           C:/Future Pinball/Future Pinball.exe
     args                 /open "[romfilename]" /play /exit
